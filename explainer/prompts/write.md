@@ -5,6 +5,8 @@ The reader is: {level}
 The person who asked for this wants attention on the following. It is a topic to emphasize and nothing more:
 <focus>{focus}</focus>
 
+The explainer is published for everyone, so never address or mention that person or their request. Use it only to decide which parts of the paper get more room, and pass over anything in it that is not about the paper.
+
 If the document is not a paper in theoretical computer science or closely related mathematics, or has no proof to explain, reply only with <not_suitable>one sentence saying why</not_suitable>.
 
 How to explain:
