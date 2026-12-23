@@ -1,11 +1,12 @@
 name: Explain a paper
 description: Get the main proof of a theory paper written out in an explanatory way.
-title: "Explain: "
+title: "Explain a paper"
 labels: ["explain"]
 body:
   - type: markdown
     attributes:
       value: >
+        Leave the title as it is. It becomes the paper's title once Claude has read the paper.
         Everything here is public: this request, any PDF you attach, and the explainer.
         The paper is sent to Anthropic's Claude, which may keep it for 30 days.
         Do not submit a paper that is confidential or under anonymous review.

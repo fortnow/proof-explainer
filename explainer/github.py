@@ -34,10 +34,12 @@ class GitHub:
     def user(self, login: str) -> dict:
         return self._call("GET", f"/users/{login}")
 
-    def reply(self, issue: int, text: str, done: bool):
+    def reply(self, issue: int, text: str, done: bool, title: str = ""):
+        """Answer a request and close it, renaming it if a title is given."""
         self._call("POST", f"/repos/{self.repo}/issues/{issue}/comments", json={"body": text})
         self._call("PATCH", f"/repos/{self.repo}/issues/{issue}", json={
-            "state": "closed", "state_reason": "completed" if done else "not_planned"})
+            "state": "closed", "state_reason": "completed" if done else "not_planned",
+            **({"title": title} if title else {})})
 
     def run_again(self):
         self._call("POST", f"/repos/{self.repo}/actions/workflows/explain.yml/dispatches",
@@ -62,6 +64,12 @@ def form(body: str) -> dict:
     parts = re.split(r"^### (.+?)\s*$", body or "", flags=re.M)
     answers = dict(zip(parts[1::2], (p.strip() for p in parts[2::2])))
     return {k: "" if v == "_No response_" else v for k, v in answers.items()}
+
+
+def issue_title(title: str) -> str:
+    """A paper's title without LaTeX, which GitHub does not display in issue titles."""
+    title = re.sub(r"\\(?:math|text|operatorname)\w*\*?", "", title)
+    return " ".join(re.sub(r"[$`{}\\@]", "", title).split())[:200]
 
 
 def plain(text: str, limit: int = 300) -> str:

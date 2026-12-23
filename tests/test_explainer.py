@@ -82,7 +82,11 @@ class FakeGitHub:
         made = datetime.now(timezone.utc) - timedelta(days=self.age)
         return {"type": self.kind, "created_at": made.isoformat()}
 
-    def reply(self, issue, text, done):
+    def waiting(self):
+        return []
+
+    def reply(self, issue, text, done, title=""):
+        self.title = title
         self.replies.append((issue, text, done))
 
 
@@ -238,3 +242,14 @@ def test_interrupted_request_is_not_paid_for_again(world):
 def test_replies_cannot_mention_or_link():
     from explainer.github import plain
     assert "@" not in plain("hi @fortnow https://x.y [a](b)") and "://" not in plain("https://x")
+
+
+def test_finished_request_takes_the_papers_title(world, monkeypatch):
+    gh = FakeGitHub()
+    worker.process(gh, FakeClaude(GOOD.replace("A Title", "No \\(\\mathrm{P}^f\\) Title"), CHECKED),
+                   world.ledger, issue())
+    monkeypatch.setattr(worker, "GitHub", lambda: gh)
+    monkeypatch.setattr(worker, "Ledger", lambda: world.ledger)
+    worker.notify()
+    assert gh.title == "No P^f Title Long Enough To Match"
+    assert "ready" in gh.replies[0][1] and world.ledger.entries[0]["told"]

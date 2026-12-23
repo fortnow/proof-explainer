@@ -6,7 +6,7 @@ import anthropic
 from . import CONFIG
 from . import paper as papers
 from . import render, write
-from .github import GitHub, form, plain, push
+from .github import GitHub, form, issue_title, plain, push
 from .ledger import Ledger, Refused, now
 
 LEVELS = {
@@ -150,9 +150,10 @@ def notify():
     gh, ledger = GitHub(), Ledger()
     for e in ledger.entries:
         if e["status"] == "done" and not e.get("told"):
+            meta, _ = render.load(render.STORE / f"{e['key']}.md")
             gh.reply(e["issue"], f"Your explainer is ready: {site_link(gh, e['key'])}\n\n"
                      "It was written by AI and no person has checked it, so trust the paper over "
-                     "the explainer.", done=True)
+                     "the explainer.", done=True, title=issue_title(meta["title"]))
             e["told"] = True
             ledger.save()
     push("Record replies")
