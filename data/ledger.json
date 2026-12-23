@@ -29,7 +29,8 @@
    "issue": "page-5ba75388c726",
    "usd": 0.5801,
    "status": "done",
-   "file": "general-context-free-recognition-in-less-than-cubic-time"
+   "file": "general-context-free-recognition-in-less-than-cubic-time",
+   "told": true
   }
  ]
 }

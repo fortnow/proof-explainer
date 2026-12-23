@@ -15,6 +15,7 @@ The explainers are public. Do not submit a confidential paper or one under anony
 ## Explained so far
 
 <!-- explainers -->
+- [General Context-Free Recognition in Less than Cubic Time](https://fortnow.github.io/proof-explainer/papers/general-context-free-recognition-in-less-than-cubic-time.html), Leslie G. Valiant (from an uploaded PDF)
 - [Complexity Limitations on Quantum Computation](https://fortnow.github.io/proof-explainer/papers/complexity-limitations-on-quantum-computation.html), Lance Fortnow, John Rogers
 - [An Oracle Where No #P Function f Has P^f = P^NP](https://fortnow.github.io/proof-explainer/papers/an-oracle-where-no-sharp-p-function-f-has-p-f-p-np.html), Lance Fortnow
 - [A Fully Black-Box Separation of Key Agreement from Ideal Secret-Key Pseudorandom Codes](https://fortnow.github.io/proof-explainer/papers/a-fully-black-box-separation-of-key-agreement-from-ideal-secret-key.html), Lizheng Wang, Yunhao Wang
