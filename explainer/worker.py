@@ -76,6 +76,15 @@ def check_visitor(ledger: Ledger, issue: dict, gh: GitHub | Page):
         ledger.check_user(login)
 
 
+def answer_free(gh: GitHub | Page, ledger: Ledger, number, found: str) -> bool:
+    """Point to an explainer that exists already."""
+    gh.reply(number, found, done=True)
+    ledger.count("already explained")
+    ledger.save()
+    push(f"Answer request #{number}")
+    return False
+
+
 def process(gh: GitHub | Page, claude, ledger: Ledger, issue: dict) -> bool:
     """Handle one request, from GitHub or the submission page. Returns True if it used paid calls."""
     number, login = issue["number"], issue["user"]["login"]
@@ -100,14 +109,12 @@ def process(gh: GitHub | Page, claude, ledger: Ledger, issue: dict) -> bool:
         source = papers.find(answers.get("Paper", "")) if "pdf" not in issue else \
             papers.Source("", "", "")
         if found := existing(source.key):
-            gh.reply(number, found, done=True)
-            return False
+            return answer_free(gh, ledger, number, found)
         check_visitor(ledger, issue, gh)
         paper = papers.upload(issue["pdf"]()) if "pdf" in issue else papers.fetch(source)
         key = paper.source.key
         if found := existing(key, paper.top):
-            gh.reply(number, found, done=True)
-            return False
+            return answer_free(gh, ledger, number, found)
         level = LEVELS.get(answers.get("Reader", ""), LEVELS[DEFAULT_LEVEL])
         focus = answers.get("Focus", "")[:500].replace("<", " ")
 
@@ -127,6 +134,7 @@ def process(gh: GitHub | Page, claude, ledger: Ledger, issue: dict) -> bool:
         return True
     except (Refused, papers.PaperError) as error:
         reason = str(error)
+        ledger.count("turned away")
     except write.NotSuitable as error:
         ledger.settle(entry, cost.usd, "not suitable")
         reason = "This does not look like a paper with a proof to explain. " + plain(str(error))

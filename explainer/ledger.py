@@ -25,10 +25,15 @@ class Ledger:
         self.path = path
         data = json.loads(path.read_text(encoding="utf-8"))
         self.halted, self.entries = data["halted"], data["entries"]
+        self.free = data.get("free", {})    # how many requests ended without a paid call, and why
 
     def save(self):
-        self.path.write_text(json.dumps({"halted": self.halted, "entries": self.entries},
+        self.path.write_text(json.dumps({"halted": self.halted, "free": self.free,
+                                         "entries": self.entries},
                                         indent=1) + "\n", encoding="utf-8")
+
+    def count(self, outcome: str):
+        self.free[outcome] = self.free.get(outcome, 0) + 1
 
     @property
     def spent(self) -> float:

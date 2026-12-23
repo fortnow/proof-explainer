@@ -168,6 +168,7 @@ def test_same_paper_is_not_paid_for_twice(world, second):
     claude = FakeClaude()
     assert not worker.process(gh, claude, world.ledger, issue(2, "bob", second))
     assert claude.calls == 0 and "already explained" in gh.replies[0][1]
+    assert world.ledger.free == {"already explained": 1}
 
 
 def pdf(first_line):
@@ -246,6 +247,7 @@ def test_only_the_owner_before_opening(world, monkeypatch):
     gh, claude = FakeGitHub(), FakeClaude(GOOD, CHECKED)
     worker.process(gh, claude, world.ledger, issue(1))
     assert claude.calls == 0 and "not open" in gh.replies[0][1]
+    assert world.ledger.free == {"turned away": 1}
     assert worker.process(gh, claude, world.ledger, issue(2, "fortnow"))
 
 
