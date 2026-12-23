@@ -4,7 +4,7 @@ on:
   issues:
     types: [opened, reopened]
   schedule:
-    - cron: "17 */3 * * *"   # picks up anything a failed run left behind
+    - cron: "7,22,37,52 * * * *"   # collects papers from the submission page
   workflow_dispatch:
 
 # One run at a time, so the spending record is never written by two runs at once. A run
@@ -24,11 +24,9 @@ jobs:
     if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'explain')
     runs-on: ubuntu-latest
     timeout-minutes: 180
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url || steps.redeploy.outputs.page_url }}
-    env:
-      GITHUB_TOKEN: ${{ github.token }}
+    outputs:
+      finished: ${{ steps.work.outputs.finished }}
+      more: ${{ steps.work.outputs.more }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -42,9 +40,32 @@ jobs:
           git config user.name "proof-explainer"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Explain the waiting papers
+        id: work
         run: python -m explainer work
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SUBMIT_KEY: ${{ secrets.SUBMIT_KEY }}
+
+  publish:
+    needs: explain
+    if: needs.explain.outputs.finished == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.redeploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: |
+          git config user.name "proof-explainer"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - run: python -m explainer build
       - uses: actions/upload-pages-artifact@v5
         with:
@@ -59,3 +80,7 @@ jobs:
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
       - run: python -m explainer notify
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SUBMIT_KEY: ${{ secrets.SUBMIT_KEY }}
+          MORE: ${{ needs.explain.outputs.more }}

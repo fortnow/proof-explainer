@@ -1,13 +1,16 @@
 """Work through the waiting requests. Runs inside GitHub Actions."""
+import os
 from datetime import datetime, timedelta
 
 import anthropic
+import requests
 
 from . import CONFIG
 from . import paper as papers
 from . import render, write
 from .github import GitHub, form, issue_title, plain, push
 from .ledger import Ledger, Refused, now
+from .page import Page
 
 LEVELS = {
     "Researcher in the area": "a researcher in this area of theory who has not read this paper",
@@ -19,15 +22,11 @@ LEVELS = {
 DEFAULT_LEVEL = "Theory graduate student"
 
 
-def site(gh: GitHub) -> str:
-    return f"https://{gh.owner.lower()}.github.io/{gh.repo.split('/')[1]}"
+def site_link(name: str) -> str:
+    return f"{render.SITE_URL}/papers/{name}.html"
 
 
-def site_link(gh: GitHub, name: str) -> str:
-    return f"{site(gh)}/papers/{name}.html"
-
-
-def existing(gh: GitHub, key: str, top: list[str] = []) -> str:
+def existing(key: str, top: list[str] = []) -> str:
     """The reply to give if this paper has been explained already, or an empty string.
 
     A paper is recognized by its arXiv, ECCC or ePrint number whatever the version, by its
@@ -36,14 +35,14 @@ def existing(gh: GitHub, key: str, top: list[str] = []) -> str:
     for path in render.STORE.glob("*.md"):
         meta, _ = render.load(path)
         if meta["key"] == key or papers.has_title(top, meta["title"]):
-            text = f"This paper is already explained: {site_link(gh, path.stem)}"
+            text = f"This paper is already explained: {site_link(path.stem)}"
             if meta["paper_url"]:
                 text += f"\n\nThe explainer was made from {meta['paper_url']}."
             return text
     for item in render.expositions():
         if papers.has_title(top, item["paper"]):
             return ("There is already an exposition of this paper: "
-                    f"{site(gh)}/expositions/{item['file']}")
+                    f"{render.SITE_URL}/expositions/{item['file']}")
     return ""
 
 
@@ -62,15 +61,31 @@ def halts(error: Exception) -> bool:
         error.status_code in (401, 402, 403) or "credit balance" in str(error).lower())
 
 
-def process(gh: GitHub, claude, ledger: Ledger, issue: dict) -> bool:
-    """Handle one request. Returns True if it used paid calls."""
+def check_visitor(ledger: Ledger, issue: dict, gh: GitHub | Page):
+    """Raise Refused unless this person may submit now. The owner always may."""
+    login = issue["user"]["login"]
+    by_page = isinstance(gh, Page)
+    if issue["owner"] if by_page else login.lower() == gh.owner.lower():
+        return
+    if not CONFIG["open_to_everyone"]:
+        raise Refused("The explainer is not open for submissions yet. Please try again soon.")
+    if not by_page:     # the page has checked its visitors already
+        check_account(gh, login)
+        ledger.check_user(login)
+
+
+def process(gh: GitHub | Page, claude, ledger: Ledger, issue: dict) -> bool:
+    """Handle one request, from GitHub or the submission page. Returns True if it used paid calls."""
     number, login = issue["number"], issue["user"]["login"]
     earlier = [e for e in ledger.entries if e["issue"] == number]
     if any(e["status"] == "done" and not e.get("told") for e in earlier):
         return False    # written; the reply goes out once the site is published
-    if stuck := [e for e in earlier if e["status"] == "reserved"]:
-        for e in stuck:   # its run died, so do not pay for it again without being asked
-            e["status"] = "failed"
+    # Its run died, or the page could not be told how it ended. Either way, do not pay for it
+    # again without being asked. Reopening an issue is asking; nothing on the page is.
+    if any(e["status"] == "reserved" or isinstance(number, str) for e in earlier):
+        for e in earlier:
+            if e["status"] == "reserved":
+                e["status"] = "failed"
         push(f"Close interrupted request #{number}")
         gh.reply(number, "This request was interrupted before it finished. Sorry about that. "
                          "You can submit the paper again.", done=False)
@@ -80,19 +95,15 @@ def process(gh: GitHub, claude, ledger: Ledger, issue: dict) -> bool:
     try:
         ledger.check_open()
         answers = form(issue["body"])
-        source = papers.find(answers.get("Paper", ""))
-        if found := existing(gh, source.key):
+        source = papers.find(answers.get("Paper", "")) if "pdf" not in issue else \
+            papers.Source("", "", "")
+        if found := existing(source.key):
             gh.reply(number, found, done=True)
             return False
-        if login.lower() != gh.owner.lower():
-            if not CONFIG["open_to_everyone"]:
-                raise Refused("The explainer is not open for submissions yet. "
-                              "Please try again soon.")
-            check_account(gh, login)
-            ledger.check_user(login)
-        paper = papers.fetch(source)
+        check_visitor(ledger, issue, gh)
+        paper = papers.from_bytes(source, issue["pdf"]()) if "pdf" in issue else papers.fetch(source)
         key = paper.source.key
-        if found := existing(gh, key, paper.top):
+        if found := existing(key, paper.top):
             gh.reply(number, found, done=True)
             return False
         level = LEVELS.get(answers.get("Reader", ""), LEVELS[DEFAULT_LEVEL])
@@ -102,6 +113,7 @@ def process(gh: GitHub, claude, ledger: Ledger, issue: dict) -> bool:
                                write.worst_case(claude, paper, level, focus))
         ledger.save()
         push(f"Reserve credit for #{number}")
+        gh.started(number)
 
         e = write.explain(claude, paper, level, focus, cost)
         entry["file"] = render.save(key, {"title": e.title, "authors": e.authors, "summary": e.summary,
@@ -137,25 +149,52 @@ def process(gh: GitHub, claude, ledger: Ledger, issue: dict) -> bool:
     return entry is not None
 
 
+def desks() -> list[GitHub | Page]:
+    """The places requests come from."""
+    return [GitHub()] + ([Page()] if os.environ.get("SUBMIT_KEY") else [])
+
+
+def say(name: str, value: bool):
+    """Tell the later steps of the GitHub Action something."""
+    if path := os.environ.get("GITHUB_OUTPUT"):
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(f"{name}={str(value).lower()}\n")
+
+
 def work():
-    gh, ledger, claude, paid = GitHub(), Ledger(), write.client(), 0
-    for issue in gh.waiting():
-        if paid >= CONFIG["limits"]["papers_per_run"]:
-            break
-        paid += process(gh, claude, ledger, issue)
+    ledger, claude, paid, more = Ledger(), write.client(), 0, False
+    for desk in desks():
+        try:
+            for issue in desk.waiting(ledger):
+                if more := paid >= CONFIG["limits"]["papers_per_run"]:
+                    break
+                paid += process(desk, claude, ledger, issue)
+        except requests.RequestException as error:
+            # One place being out of reach must not hold up the other. The next run tries again.
+            print(f"{type(desk).__name__} did not answer: {type(error).__name__}")
+    say("more", more)
+    say("finished", any(e["status"] == "done" and not e.get("told") for e in ledger.entries))
 
 
 def notify():
     """After publishing, tell people their explainers are ready."""
-    gh, ledger = GitHub(), Ledger()
+    ledger = Ledger()
+    by_kind = {type(desk): desk for desk in desks()}
     for e in ledger.entries:
         if e["status"] == "done" and not e.get("told"):
+            desk = by_kind.get(Page if isinstance(e["issue"], str) else GitHub)
+            if not desk:
+                continue
             meta, _ = render.load(render.STORE / f"{e['file']}.md")
-            gh.reply(e["issue"], f"Your explainer is ready: {site_link(gh, e['file'])}\n\n"
-                     "It was written by AI and no person has checked it, so trust the paper over "
-                     "the explainer.", done=True, title=issue_title(meta["title"]))
+            try:
+                desk.reply(e["issue"], f"Your explainer is ready: {site_link(e['file'])}\n\n"
+                           "It was written by AI and no person has checked it, so trust the paper "
+                           "over the explainer.", done=True, title=issue_title(meta["title"]))
+            except requests.RequestException as error:
+                print(f"{type(desk).__name__} did not answer: {type(error).__name__}")
+                continue
             e["told"] = True
             ledger.save()
     push("Record replies")
-    if gh.waiting():
-        gh.run_again()
+    if os.environ.get("MORE") == "true":
+        by_kind[GitHub].run_again()

@@ -1,11 +1,11 @@
 # How it works
 
-A submission is a GitHub issue. It starts a GitHub Action that
+A submission is a GitHub issue, or comes from the submission page. A GitHub Action
 
 1. replies with a link, at no cost, if the paper has been explained already. A paper is recognized by its arXiv, ECCC or ePrint number whatever the version, by the arXiv stamp or contents of an uploaded PDF, or by its title.
 2. checks the limits in [`config.toml`](config.toml) and records the most the paper could cost before spending anything.
 3. sends the PDF to Claude twice, once to write the explainer and once to check it against the paper and correct it.
-4. publishes the result, posts the link on the issue and closes it.
+4. publishes the result, posts the link on the issue, or on the request's own page.
 
 Every request and its cost is in [`data/ledger.json`](data/ledger.json).
 
@@ -16,6 +16,18 @@ Every request and its cost is in [`data/ledger.json`](data/ledger.json).
 3. In Settings, then Pages, set the source to GitHub Actions.
 4. In the Actions tab, run "Explain papers" once by hand. This publishes the site.
 5. Submit a paper yourself to test it. Then set `open_to_everyone = true` in `config.toml` to let others submit.
+
+### The submission page
+
+[`web/index.php`](web/index.php) is a page for people without a GitHub account. It runs on an ordinary PHP host and keeps the papers it is given in a queue, in a folder the web cannot reach. The Action looks at the queue every 15 minutes, and reports back to the page, which shows each visitor what happened to their paper. The page asks for no email address and stores no internet addresses, only a scrambled form of them for the daily limit. The page and the Action know each other by a shared key.
+
+1. Create a [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) widget for the site. It is the check that a visitor is human.
+2. Put a file `setup-code.php` containing `<?php return 'some long random text';` in `web/`, upload the folder to the site, and set its address as `submit_page` in `config.toml`.
+3. Open the page with `?setup=some long random text` added to its address, and enter the two Turnstile keys. It shows the shared key once. Add that to this repository's secrets as `SUBMIT_KEY`.
+
+With `?owner` added to the address, the shared key takes the place of the human check and the limits for visitors.
+
+### Running the service
 
 To stop taking papers, disable the "Explain papers" workflow in the Actions tab, or delete the key. To have a paper explained again, delete its file in `explainers/`. To keep someone out, block them on GitHub.
 

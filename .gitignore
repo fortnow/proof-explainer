@@ -4,3 +4,4 @@ _site/
 *.pdf
 !expositions/*.pdf
 .venv/
+web/setup-code.php

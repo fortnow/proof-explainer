@@ -24,7 +24,7 @@ class GitHub:
         r.raise_for_status()
         return r.json() if r.content else None
 
-    def waiting(self) -> list[dict]:
+    def waiting(self, ledger) -> list[dict]:
         """Open requests, oldest first."""
         found = self._call("GET", f"/repos/{self.repo}/issues", params={
             "labels": LABEL, "state": "open", "sort": "created", "direction": "asc",
@@ -33,6 +33,9 @@ class GitHub:
 
     def user(self, login: str) -> dict:
         return self._call("GET", f"/users/{login}")
+
+    def started(self, issue: int):
+        """Nothing to say: the issue stays open until there is an answer."""
 
     def reply(self, issue: int, text: str, done: bool, title: str = ""):
         """Answer a request and close it, renaming it if a title is given."""

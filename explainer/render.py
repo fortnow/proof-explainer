@@ -23,6 +23,7 @@ SITE = ROOT / "_site"
 EXPOSITIONS = ROOT / "expositions"
 REPO = os.environ.get("GITHUB_REPOSITORY", "fortnow/proof-explainer")
 REPO_URL = f"https://github.com/{REPO}"
+SITE_URL = "https://{}.github.io/{}".format(*REPO.lower().split("/"))
 SUBMIT_URL = f"{REPO_URL}/issues/new?template=explain.yml"
 
 INLINE = re.compile(r"\$`(.+?)`\$", re.S)

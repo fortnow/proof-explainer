@@ -82,8 +82,11 @@ class FakeGitHub:
         made = datetime.now(timezone.utc) - timedelta(days=self.age)
         return {"type": self.kind, "created_at": made.isoformat()}
 
-    def waiting(self):
+    def waiting(self, ledger):
         return []
+
+    def started(self, issue):
+        pass
 
     def reply(self, issue, text, done, title=""):
         self.title = title
@@ -249,7 +252,8 @@ def test_finished_request_takes_the_papers_title(world, monkeypatch):
     gh = FakeGitHub()
     worker.process(gh, FakeClaude(GOOD.replace("A Title", "No \\(\\mathrm{P}^f\\) Title"), CHECKED),
                    world.ledger, issue())
-    monkeypatch.setattr(worker, "GitHub", lambda: gh)
+    monkeypatch.setattr(worker, "GitHub", FakeGitHub)
+    monkeypatch.setattr(worker, "desks", lambda: [gh])
     monkeypatch.setattr(worker, "Ledger", lambda: world.ledger)
     worker.notify()
     assert gh.title == "No P^f Title Long Enough To Match"

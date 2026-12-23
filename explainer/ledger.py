@@ -53,7 +53,7 @@ class Ledger:
             raise Refused(f"Each person can submit {limits['per_user_per_day']} papers a day. "
                           "Please try again tomorrow.")
 
-    def reserve(self, user: str, key: str, issue: int, usd: float) -> dict:
+    def reserve(self, user: str, key: str, issue: int | str, usd: float) -> dict:
         budget = CONFIG["budget"]
         if usd > budget["per_paper_usd"]:
             raise Refused("This paper is too long to explain within the cost limit for one paper.")
