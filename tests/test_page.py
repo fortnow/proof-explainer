@@ -41,8 +41,11 @@ def site(tmp_path, monkeypatch):
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
+    sendmail = tmp_path / "sendmail"
+    sendmail.write_text(f"#!/bin/sh\ncat >> {tmp_path / 'mail'}\n")
+    sendmail.chmod(0o755)
     php = subprocess.Popen(
-        ["php", "-S", f"127.0.0.1:{port}", "-t", str(tmp_path / "web")],
+        ["php", "-d", f"sendmail_path={sendmail}", "-S", f"127.0.0.1:{port}", "-t", str(tmp_path / "web")],
         env={"PATH": "/usr/bin:/bin", "PROOF_EXPLAINER_DIR": str(tmp_path / "data"),
              "PROOF_EXPLAINER_VERIFY": f"http://127.0.0.1:{human.server_port}/"},
         stderr=subprocess.DEVNULL)
@@ -110,6 +113,24 @@ def test_a_paper_from_submission_to_link(site, monkeypatch, world):
     assert world.ledger.entries[0]["told"] and desk.waiting(world.ledger) == []
 
 
+@pytest.mark.parametrize("answers,words", [((GOOD, CHECKED), "is ready"), ((), "not explained")])
+def test_one_email_and_the_address_stays_on_the_site(site, monkeypatch, world, tmp_path, answers, words):
+    desk = set_up(site, monkeypatch)
+    desk.waiting(world.ledger)
+    sent = submit(site, email="ann@example.com", **({} if answers else {"pdf": PDF}))
+    assert "You will get an email" in sent.text
+    assert "ann@" not in desk._call("queue", state=desk._state(world.ledger)).text
+    worker.process(desk, FakeClaude(*answers), world.ledger, desk.waiting(world.ledger)[0])
+    ref = next(iter(desk.ids))
+    if answers:
+        assert not (tmp_path / "mail").exists()     # nothing until the site is published
+        desk.reply(ref, "Ready: https://x.example/a.html", done=True)
+    desk.reply(ref, "Ready: https://x.example/a.html", done=True)
+    mail = (tmp_path / "mail").read_text()
+    assert mail.count("To: ann@example.com") == 1 and words in mail and sent.url.split("?")[1] in mail
+    assert not any("ann@" in f.read_text() for f in (tmp_path / "data").rglob("*.json"))
+
+
 def test_pdf_reaches_the_worker_and_is_deleted(site, monkeypatch, world, tmp_path):
     desk = set_up(site, monkeypatch)
     desk.waiting(world.ledger)
@@ -125,6 +146,8 @@ def test_pdf_reaches_the_worker_and_is_deleted(site, monkeypatch, world, tmp_pat
     ({"link": "https://example.com/p.pdf"}, "has to be to arXiv"), ({"link": ""}, "Give a link"),
     ({"consent": ""}, "Please confirm"), ({"cf-turnstile-response": "bot"}, "are human"),
     ({"cf-turnstile-response": ""}, "are human"), ({"key": "guess", "cf-turnstile-response": ""}, "are human"),
+    ({"email": "ann@example.com, bob@example.com"}, "does not look right"),
+    ({"email": "nobody"}, "does not look right"),
     ({"pdf": b"MZ not a pdf"}, "not a PDF"), ({"pdf": b"%PDF-" + b"x" * 1_000_001}, "larger than")])
 def test_refusals(site, monkeypatch, world, fields, words):
     monkeypatch.setitem(CONFIG["limits"], "max_pdf_mb", 1)

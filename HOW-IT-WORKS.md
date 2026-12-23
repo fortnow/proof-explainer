@@ -19,7 +19,7 @@ Every request and its cost is in [`data/ledger.json`](data/ledger.json).
 
 ### The submission page
 
-[`web/index.php`](web/index.php) is a page for people without a GitHub account. It runs on an ordinary PHP host and keeps the papers it is given in a queue, in a folder the web cannot reach. The Action looks at the queue every 15 minutes, and reports back to the page, which shows each visitor what happened to their paper. The page asks for no email address and stores no internet addresses, only a scrambled form of them for the daily limit. The page and the Action know each other by a shared key.
+[`web/index.php`](web/index.php) is a page for people without a GitHub account. It runs on an ordinary PHP host and keeps the papers it is given in a queue, in a folder the web cannot reach. The Action looks at the queue every 15 minutes, and reports back to the page, which shows each visitor what happened to their paper. A visitor can leave an email address to be told when the paper is done; it stays on that host, and is deleted once the message is sent. The page stores no internet addresses, only a scrambled form of them for the daily limit. The page and the Action know each other by a shared key.
 
 1. Create a [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) widget for the site. It is the check that a visitor is human.
 2. Put a file `setup-code.php` containing `<?php return 'some long random text';` in `web/`, upload the folder to the site, and set its address as `submit_page` in `config.toml`.

@@ -132,6 +132,9 @@ function form_page(array $config, string $error = '', bool $owner = false): void
 <select id="reader" name="reader">' . $options . '</select>
 <label for="focus">Anything to explain with extra care? (optional)</label>
 <input id="focus" name="focus" type="text" maxlength="300" value="' . $old('focus') . '">
+<label for="email">Email me when it is ready (optional)</label>
+<input id="email" name="email" type="email" maxlength="200" autocomplete="email" value="' . $old('email') . '" aria-describedby="email-help">
+<p class="fine" id="email-help">You get one message, and then your address is deleted. It is not published or sent to Claude.</p>
 <label class="check"><input type="checkbox" name="consent" value="yes" required> <span>This paper is already public, or I am an author and agree to a public explainer. It is not confidential or under anonymous review.</span></label>
 <p class="fine">The paper is sent to Anthropic\'s Claude, which may keep it for 30 days. You can submit ' . $per_day . ' papers a day.</p>'
 . ($owner
@@ -166,7 +169,9 @@ function status_page(string $id): void {
         $title = $r['status'] === 'working' ? 'Your explainer is being written' : 'Your paper is waiting';
         $text = '<p>' . ($r['status'] === 'working' ? 'This usually takes 5 to 15 minutes.'
             : ($ahead ? "Papers ahead of yours: $ahead." : 'It should start within the hour.')) .
-            ' This page updates itself.</p><p><strong>Bookmark this page.</strong> It is the only way to find out what happened, because we don\'t ask for your email address.</p>';
+            ' This page updates itself.</p><p>' . (empty($r['email'])
+                ? '<strong>Bookmark this page.</strong> It is the only way to find out what happened, because you did not leave an email address.'
+                : 'You will get an email when it is done. It may land in your spam folder, so bookmark this page too.') . '</p>';
     }
     page($title, '<h1>' . h($title) . '</h1><p class="fine">' . h($name) . '</p>' . $text,
         in_array($r['status'], ['waiting', 'working'], true) ? '<meta http-equiv="refresh" content="60">' : '');
@@ -231,11 +236,15 @@ function submit(array $config): string {
     if ($text('consent') !== 'yes') {
         throw new Problem('Please confirm that the paper can have a public explainer.');
     }
+    $email = $text('email');
+    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        throw new Problem('That email address does not look right. Correct it or leave it empty.');
+    }
     if (!$owner && !human($config)) {
         throw new Problem('The check that you are human did not go through. Please try again. If you chose a PDF, choose it again.');
     }
 
-    return locked(function () use ($config, $state, $owner, $pdf, $link, $text): string {
+    return locked(function () use ($config, $state, $owner, $pdf, $link, $email, $text): string {
         if (count(waiting()) >= MAX_WAITING) {
             throw new Problem('Too many papers are waiting right now. Please try again in a few hours.');
         }
@@ -260,12 +269,27 @@ function submit(array $config): string {
         store("requests/$id", ['id' => $id, 'time' => microtime(true), 'status' => 'waiting', 'owner' => $owner, 'link' => $link,
             'file' => $pdf ? substr(basename((string)$pdf['name']), 0, 150) : '',
             'reader' => in_array($reader, READERS, true) ? $reader : READERS[0],
-            'focus' => $text('focus'), 'message' => '', 'url' => '']);
+            'focus' => $text('focus'), 'email' => $email, 'message' => '', 'url' => '']);
         return $id;
     });
 }
 
 // ---------------------------------------------------------------- the explainer's side
+
+/** Send the one message. It holds nothing the submitter typed, since the address may not be theirs. */
+function tell(string $email, string $id, bool $done): void {
+    $page = 'https://' . $_SERVER['HTTP_HOST'] . strtok($_SERVER['REQUEST_URI'], '?') . "?id=$id";
+    $text = ($done ? "The explainer for the paper you submitted is ready:" :
+        "The paper you submitted could not be explained. The reason is here:") . "\r\n\r\n$page\r\n\r\n" .
+        "This is the only message you will get, and your address has been deleted from the site.\r\n" .
+        "If you did not submit a paper, someone entered your address by mistake and you can ignore this.\r\n";
+    $from = 'proof-explainer@fortnow.com';
+    if (!mail($email, $done ? 'Your proof explainer is ready' : 'Your paper was not explained', $text,
+        "From: Proof Explainer <$from>\r\nAuto-Submitted: auto-generated\r\n" .
+        "Content-Type: text/plain; charset=utf-8", "-f$from")) {
+        error_log('proof-explainer: an email could not be sent');
+    }
+}
 
 function api(array $config, string $action): void {
     $body = json_decode((string)file_get_contents('php://input'), true);
@@ -288,21 +312,31 @@ function api(array $config, string $action): void {
             return waiting();
         });
         header('Content-Type: application/json');
-        echo json_encode(['requests' => $list]);
+        echo json_encode(['requests' => array_map(function ($r) {
+            unset($r['email']);     // addresses never leave this site
+            return $r;
+        }, $list)]);
     } elseif ($action === 'pdf' && $known && is_file(folder() . "/pdfs/$id.pdf")) {
         header('Content-Type: application/pdf');
         readfile(folder() . "/pdfs/$id.pdf");
     } elseif ($action === 'update' && $known && in_array($body['status'] ?? '', ['working', 'done', 'declined'], true)) {
-        locked(function () use ($id, $body): void {
+        $email = locked(function () use ($id, $body): string {
             $r = load("requests/$id");
             $r['status'] = $body['status'];
             $r['message'] = (string)($body['message'] ?? '');
             $r['url'] = strpos((string)($body['url'] ?? ''), 'https://') === 0 ? $body['url'] : '';
-            store("requests/$id", $r);
+            $email = '';
             if ($r['status'] !== 'working') {
                 @unlink(folder() . "/pdfs/$id.pdf");
+                $email = $r['email'] ?? '';
+                unset($r['email']);     // so there is never a second message
             }
+            store("requests/$id", $r);
+            return $email;
         });
+        if ($email !== '') {
+            tell($email, $id, $body['status'] === 'done');
+        }
         header('Content-Type: application/json');
         echo '{"ok":true}';
     } else {

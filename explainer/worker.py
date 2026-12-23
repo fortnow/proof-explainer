@@ -168,7 +168,9 @@ def work():
             for issue in desk.waiting(ledger):
                 if more := paid >= CONFIG["limits"]["papers_per_run"]:
                     break
-                paid += process(desk, claude, ledger, issue)
+                used = process(desk, claude, ledger, issue)
+                print(f"{issue['number']}: handled, {'paid' if used else 'no paid calls'}")
+                paid += used
         except requests.RequestException as error:
             # One place being out of reach must not hold up the other. The next run tries again.
             print(f"{type(desk).__name__} did not answer: {type(error).__name__}")
