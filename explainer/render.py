@@ -129,14 +129,20 @@ Trust the paper over this page, and <a href="{problem}">report a mistake</a> if 
 </article>""", "../")
 
 
+NOTES = """<p><strong>Please use this only if you do not have a paid Claude account.</strong> If you
+have one, you can give Claude the paper yourself, and leave this credit for people who can't.</p>
+<p>Cryptography papers are welcome but might not go through, because Claude's safety filters
+sometimes decline them.</p>"""
+
+
 def _status() -> str:
     ledger, budget = Ledger(), CONFIG["budget"]
     if ledger.halted or now() >= budget["closes"] or ledger.spent >= budget["total_usd"] - 1:
         return "<p>Submissions are closed. The finished explainers stay here.</p>"
     if not CONFIG["open_to_everyone"]:
-        return "<p>Submissions open soon.</p>"
+        return NOTES + "<p>Submissions open soon.</p>"
     left = round(100 * (1 - ledger.spent / budget["total_usd"]))
-    return (f'<p><a class="button" href="{SUBMIT_URL}">Submit a paper</a></p>'
+    return (NOTES + f'<p><a class="button" href="{SUBMIT_URL}">Submit a paper</a></p>'
             f'<p class="fine">You need a GitHub account. This runs on promotional API credit that '
             f'expires on January 6, 2027. {left}% of it is left.</p>')
 

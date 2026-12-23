@@ -6,6 +6,14 @@ body:
   - type: markdown
     attributes:
       value: >
+        **Please use this only if you do not have a paid Claude account.** If you have one,
+        you can give Claude the paper yourself, and leave this credit for people who can't.
+
+
+        Cryptography papers are welcome but might not go through, because Claude's safety
+        filters sometimes decline them.
+
+
         Leave the title as it is. It becomes the paper's title once Claude has read the paper.
         Everything here is public: this request, any PDF you attach, and the explainer.
         The paper is sent to Anthropic's Claude, which may keep it for 30 days.
