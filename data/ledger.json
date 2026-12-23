@@ -7,7 +7,8 @@
    "key": "arxiv-cs-9811023",
    "issue": 1,
    "usd": 0.745,
-   "status": "done"
+   "status": "done",
+   "told": true
   }
  ]
 }
