@@ -6,6 +6,10 @@ on:
   schedule:
     - cron: "7,22,37,52 * * * *"   # collects papers from the submission page
   workflow_dispatch:
+    inputs:
+      tries:
+        description: How many failed runs led to this one
+        default: "0"
 
 # One run at a time, so the spending record is never written by two runs at once. A run
 # takes every waiting request, so it does not matter that GitHub keeps only one run queued.
@@ -84,3 +88,16 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           SUBMIT_KEY: ${{ secrets.SUBMIT_KEY }}
           MORE: ${{ needs.explain.outputs.more }}
+
+  # So that a paper does not sit in the queue until the next one arrives.
+  retry:
+    needs: [explain, publish]
+    if: failure() && fromJSON(github.event.inputs.tries || '0') < 3
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sleep 120
+          gh workflow run explain.yml --repo "$GITHUB_REPOSITORY" --ref main -f tries=$((TRIES + 1))
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRIES: ${{ github.event.inputs.tries || '0' }}
