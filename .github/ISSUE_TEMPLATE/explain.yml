@@ -1,0 +1,42 @@
+name: Explain a paper
+description: Get the main proof of a theory paper written out in an explanatory way.
+title: "Explain: "
+labels: ["explain"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Everything here is public: this request, any PDF you attach, and the explainer.
+        The paper is sent to Anthropic's Claude, which may keep it for 30 days.
+        Do not submit a paper that is confidential or under anonymous review.
+  - type: textarea
+    id: paper
+    attributes:
+      label: Paper
+      description: An arXiv, ECCC or IACR ePrint link, or drag a PDF into the box. One paper per request.
+      placeholder: https://arxiv.org/abs/...
+    validations:
+      required: true
+  - type: dropdown
+    id: reader
+    attributes:
+      label: Reader
+      options:
+        - Theory graduate student
+        - Researcher in the area
+        - Advanced undergraduate
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: focus
+    attributes:
+      label: Focus
+      description: Optional. A theorem or step you want explained with extra care.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Before you submit
+      options:
+        - label: This paper is already public, or I am an author and agree to a public explainer.
+          required: true

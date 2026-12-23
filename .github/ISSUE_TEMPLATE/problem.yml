@@ -1,0 +1,11 @@
+name: Report a problem with an explainer
+description: Point out a mistake, or ask for the explainer of your paper to be removed.
+labels: ["problem"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Say which explainer. Authors can ask for theirs to be corrected or removed.
+    validations:
+      required: true

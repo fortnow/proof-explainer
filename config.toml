@@ -1,0 +1,31 @@
+# Everything you might want to change is here.
+
+[budget]
+total_usd = 190.0            # hard stop, kept under the $200 so other use does not reach your own money
+per_day_usd = 40.0           # so a burst of requests cannot use everything before you notice
+per_paper_usd = 12.0         # refuse a paper whose worst case costs more than this
+closes = 2027-01-06T14:00:00Z   # 8:00 AM Chicago, 71 minutes before the credit expires
+
+[limits]
+per_user_per_day = 2
+per_user_total = 5
+min_account_age_days = 90    # newer GitHub accounts are turned away
+max_pages = 100
+max_pdf_mb = 20
+papers_per_run = 3           # then publish, and start another run if more are waiting
+
+[model]
+name = "claude-opus-5-6"
+effort = "high"
+max_output_tokens = 64000    # for each of the two passes, thinking included
+
+[site]
+title = "Proof Explainer"
+
+# Dollars per million tokens: input, one-hour cache write, cache read, output.
+# Models not listed are charged at the most expensive row.
+[prices]
+"claude-opus-5-6" = [4.0, 8.0, 0.20, 20.0]
+"claude-opus-5-5" = [4.0, 8.0, 0.20, 20.0]
+"claude-opus-5" = [5.0, 10.0, 0.50, 25.0]
+"claude-opus-4-8" = [5.0, 10.0, 0.50, 25.0]

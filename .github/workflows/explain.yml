@@ -1,0 +1,54 @@
+name: Explain papers
+
+on:
+  issues:
+    types: [opened, reopened]
+  schedule:
+    - cron: "17 */3 * * *"   # picks up anything a failed run left behind
+  workflow_dispatch:
+
+# One run at a time, so the spending record is never written by two runs at once. A run
+# takes every waiting request, so it does not matter that GitHub keeps only one run queued.
+concurrency:
+  group: explain
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+  actions: write
+
+jobs:
+  explain:
+    if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'explain')
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: |
+          git config user.name "proof-explainer"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Explain the waiting papers
+        run: python -m explainer work
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - run: python -m explainer build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5
+      - run: python -m explainer notify

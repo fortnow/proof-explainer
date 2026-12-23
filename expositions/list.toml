@@ -1,0 +1,18 @@
+# Longer expositions, prepared with Claude for Lance Fortnow. They are listed on the site,
+# and a request for one of these papers gets the link instead of a new explainer.
+# "paper" must match the title on the original paper's first page.
+
+[[exposition]]
+paper = "The Unique Games Theorem"
+file = "unique-games-theorem-expository.pdf"
+source = "OpenAI manuscript, September 23, 2026"
+
+[[exposition]]
+paper = "Exact Derandomization of Logarithmic Space: L = RL = BPL"
+file = "L-equals-RL-equals-BPL-expository.pdf"
+source = "OpenAI manuscript, September 23, 2026"
+
+[[exposition]]
+paper = "Perfect completeness for 2-to-1 games"
+file = "perfect-completeness-2-to-1-expository.pdf"
+source = "OpenAI manuscript, September 23, 2026"
