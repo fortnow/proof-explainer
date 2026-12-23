@@ -1,11 +1,11 @@
 # How it works
 
-A submission is a GitHub issue, or comes from the submission page. A GitHub Action
+Papers come from [the submission page](https://fortnow.com/lance/explain/). A GitHub Action
 
 1. replies with a link, at no cost, if the paper has been explained already. A paper is recognized by its arXiv, ECCC or ePrint number whatever the version, by the arXiv stamp or contents of an uploaded PDF, or by its title.
 2. checks the limits in [`config.toml`](config.toml) and records the most the paper could cost before spending anything.
 3. sends the PDF to Claude twice, once to write the explainer and once to check it against the paper and correct it.
-4. publishes the result, posts the link on the issue, or on the request's own page.
+4. publishes the result, shows the link on the request's own page.
 
 Every request and its cost is in [`data/ledger.json`](data/ledger.json).
 
