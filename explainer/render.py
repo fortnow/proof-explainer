@@ -165,7 +165,7 @@ def _status() -> str:
         return NOTES + "<p>Submissions open soon.</p>"
     left = round(100 * (1 - ledger.spent / budget["total_usd"]))
     return (NOTES + f'<p><a class="button" href="{SUBMIT_URL}">Submit a paper</a></p>'
-            f'<p class="fine">You need a GitHub account. This runs on promotional API credit that '
+            f'<p class="fine">This runs on promotional API credit that '
             f'expires on January 6, 2027. {left}% of it is left.</p>')
 
 
