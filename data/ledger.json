@@ -1,5 +1,6 @@
 {
  "halted": null,
+ "free": {},
  "entries": [
   {
    "time": "2026-12-23T17:45:13+00:00",
@@ -20,6 +21,14 @@
    "status": "done",
    "file": "a-fully-black-box-separation-of-key-agreement-from-ideal-secret-key",
    "told": true
+  },
+  {
+   "time": "2026-12-23T22:12:46+00:00",
+   "user": "page",
+   "key": "upload-737d349bb27f",
+   "issue": "page-5ba75388c726",
+   "usd": 3.9219,
+   "status": "reserved"
   }
  ]
 }
