@@ -253,3 +253,13 @@ def test_finished_request_takes_the_papers_title(world, monkeypatch):
     worker.notify()
     assert gh.title == "No P^f Title Long Enough To Match"
     assert "ready" in gh.replies[0][1] and world.ledger.entries[0]["told"]
+
+
+def test_readme_lists_the_explainers(tmp_path, monkeypatch):
+    readme = tmp_path / "README.md"
+    readme.write_text("top\n<!-- explainers -->\n- old\n<!-- end -->\nbottom\n")
+    monkeypatch.setattr(render, "ROOT", tmp_path)
+    render.update_readme([("2026-12-23", "arxiv-1", {"title": "On $`\\mathrm{P}`$ [x]", "authors": "A"})])
+    text = readme.read_text()
+    assert "- [On P \\[x\\]](https://" in text and "/papers/arxiv-1.html), A\n<!-- end -->" in text
+    assert "old" not in text and text.startswith("top") and text.endswith("bottom\n")

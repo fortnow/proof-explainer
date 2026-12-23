@@ -47,11 +47,11 @@ class GitHub:
 
 
 def push(message: str):
-    """Commit the ledger and explainers. Raises if they cannot be pushed."""
+    """Commit the ledger, the explainers and the README's list of them. Raises if they cannot be pushed."""
     def git(*args):
         subprocess.run(["git", *args], cwd=ROOT, check=True)
 
-    git("add", "data", "explainers")
+    git("add", "data", "explainers", "README.md")
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
         return
     git("commit", "-q", "-m", message)

@@ -14,6 +14,7 @@ from pathlib import Path
 from markdown_it import MarkdownIt
 
 from . import CONFIG, ROOT
+from .github import issue_title
 from .ledger import Ledger, now
 
 STORE = ROOT / "explainers"
@@ -147,6 +148,21 @@ def _status() -> str:
             f'expires on January 6, 2027. {left}% of it is left.</p>')
 
 
+def update_readme(items: list[tuple]):
+    """Rewrite the list of explainers in the README, between its two marker comments."""
+    def plain(text):
+        return re.sub(r"([\[\]*_<>|])", r"\\\1", issue_title(text))
+
+    owner, name = REPO.split("/")
+    lines = [f"- [{plain(m['title'])}](https://{owner.lower()}.github.io/{name}/papers/{key}.html), "
+             f"{plain(m['authors'])}" for _, key, m in items]
+    path = ROOT / "README.md"
+    text = path.read_text(encoding="utf-8")
+    start, end = "<!-- explainers -->", "<!-- end -->"
+    before, after = text.split(start)[0], text.split(end)[1]
+    path.write_text("\n".join([before + start, *lines, end]) + after, encoding="utf-8")
+
+
 def build():
     shutil.rmtree(SITE, ignore_errors=True)
     (SITE / "papers").mkdir(parents=True)
@@ -162,11 +178,13 @@ def build():
         (SITE / "papers" / f"{path.stem}.html").write_text(
             _explainer_page(meta, body, path.stem), encoding="utf-8")
         items.append((meta["date"], path.stem, meta))
+    items.sort(key=lambda i: i[:2], reverse=True)
+    update_readme(items)
     listing = "\n".join(
         f'<li><a href="papers/{key}.html">{to_html(m["title"], inline=True)}</a>'
         f'<span class="authors">{to_html(m["authors"], inline=True)}</span>'
         f'<p>{to_html(m["summary"], inline=True)}</p></li>'
-        for _, key, m in sorted(items, key=lambda i: i[:2], reverse=True))
+        for _, key, m in items)
     main = f"""<h1>{html.escape(CONFIG["site"]["title"])}</h1>
 <p class="lead">Give it a new paper in theoretical computer science. Claude writes the main proof
 out again so that you can see why it works, with pointers to the paper's own lemmas and a list

@@ -4,8 +4,6 @@ Submit a new paper in theoretical computer science and get back its main proof, 
 
 **[Read the explainers](https://fortnow.github.io/proof-explainer/)** or **[submit a paper](https://github.com/fortnow/proof-explainer/issues/new?template=explain.yml)**. You need a GitHub account at least 90 days old. The Markdown source of every explainer is in [`explainers/`](explainers).
 
-The longer expositions of the Unique Games Theorem, L = RL = BPL and perfect completeness for 2-to-1 games are in [`expositions/`](expositions), with their LaTeX. They were prepared with Claude for Lance Fortnow before this service began. They do not replace the original manuscripts in [openai/math](https://github.com/openai/math).
-
 **Please submit only if you do not have a paid Claude account.** If you have one, you can give Claude the paper yourself, and leave this credit for people who can't.
 
 Cryptography papers are welcome but might not go through, because Claude's safety filters sometimes decline them.
@@ -13,6 +11,17 @@ Cryptography papers are welcome but might not go through, because Claude's safet
 Claude writes the explainers, and no person checks them. Trust the paper over the explainer. If you find a mistake, or you are an author and want an explainer corrected or removed, [open a report](https://github.com/fortnow/proof-explainer/issues/new?template=problem.yml).
 
 Requests, attached PDFs and explainers are all public. Do not submit a confidential paper or one under anonymous review. This service runs on promotional API credit and closes on January 6, 2027, or when the credit runs out.
+
+## Explained so far
+
+<!-- explainers -->
+- [An Oracle Where No #P Function f Has P^f = P^NP](https://fortnow.github.io/proof-explainer/papers/upload-0f4a5c807a41.html), Lance Fortnow
+- [Complexity Limitations on Quantum Computation](https://fortnow.github.io/proof-explainer/papers/arxiv-cs-9811023.html), Lance Fortnow, John Rogers
+<!-- end -->
+
+### Longer expositions
+
+The longer expositions of the Unique Games Theorem, L = RL = BPL and perfect completeness for 2-to-1 games are in [`expositions/`](expositions), with their LaTeX. They were prepared with Claude for Lance Fortnow before this service began. They do not replace the original manuscripts in [openai/math](https://github.com/openai/math).
 
 ## How it works
 
