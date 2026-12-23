@@ -135,6 +135,7 @@ def process(gh: GitHub | Page, claude, ledger: Ledger, issue: dict) -> bool:
     except (Refused, papers.PaperError) as error:
         reason = str(error)
         ledger.count("turned away")
+        print(f"#{number} turned away: {reason}")
     except write.NotSuitable as error:
         ledger.settle(entry, cost.usd, "not suitable")
         reason = "This does not look like a paper with a proof to explain. " + plain(str(error))
