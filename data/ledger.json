@@ -18,7 +18,8 @@
    "issue": "page-84375f373775",
    "usd": 4.1919,
    "status": "done",
-   "file": "a-fully-black-box-separation-of-key-agreement-from-ideal-secret-key"
+   "file": "a-fully-black-box-separation-of-key-agreement-from-ideal-secret-key",
+   "told": true
   }
  ]
 }
