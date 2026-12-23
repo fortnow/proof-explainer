@@ -11,6 +11,7 @@ ini_set('display_errors', '0');
 const PAPER_LINK = '~(arxiv\.org/(abs|pdf|html)/|arxiv:|eccc\.weizmann\.ac\.il/+report/\d{4}/\d|eprint\.iacr\.org/\d{4}/\d|^\d{4}\.\d{4,5}(v\d+)?$)~i';
 const READERS = ['Theory graduate student', 'Researcher in the area', 'Advanced undergraduate'];
 const MAX_WAITING = 40;
+const VERSION = '2026-12-23c';     // shown in the page's source, to tell which copy is installed
 
 class Problem extends Exception {}
 
@@ -94,6 +95,7 @@ function page(string $title, string $main, string $head = ''): void {
     header('X-Frame-Options: DENY');
     header('Referrer-Policy: same-origin');
     echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">',
+        '<meta name="version" content="', VERSION, '">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
         '<title>', h($title), '</title><link rel="stylesheet" href="style.css">', $head,
         '</head><body><header><a class="name" href="https://fortnow.github.io/proof-explainer/">Proof Explainer</a>',
@@ -117,7 +119,8 @@ function form_page(array $config, string $error = '', bool $owner = false): void
     $mb = (int)($state['max_pdf_mb'] ?? 20);
     $per_day = (int)($state['per_day'] ?? 2);
     page('Submit a paper', '<h1>Submit a paper</h1>
-<p class="lead">Claude will write out the paper\'s main proof so that you can see why it works. The explainer is published on the web for everyone.</p>
+<p class="lead">Claude will write out the paper\'s main proof so that you can see why it works.</p>
+<p><strong>The explainer will be public.</strong> Anyone will be able to read it on this service\'s website and on GitHub, along with the paper\'s title and authors. Your name and email address are not shown.</p>
 <p><strong>Please use this only if you do not have a paid Claude account.</strong> If you have one, you can give Claude the paper yourself, and leave this credit for people who can\'t.</p>
 <p>Cryptography papers are welcome but might not go through, because Claude\'s safety filters sometimes decline them.</p>'
 . ($error !== '' ? '<p class="error" role="alert">' . h($error) . '</p>' : '') . '
@@ -127,7 +130,7 @@ function form_page(array $config, string $error = '', bool $owner = false): void
 <p class="fine" id="link-help">From arXiv, ECCC or the IACR ePrint archive.</p>
 <label for="pdf">Or a PDF</label>
 <input id="pdf" name="pdf" type="file" accept="application/pdf,.pdf" aria-describedby="pdf-help">
-<p class="fine" id="pdf-help">Up to ' . $mb . ' MB. The PDF is not published, and is deleted from this site once the paper has been handled.</p>
+<p class="fine" id="pdf-help">Up to ' . $mb . ' MB. The PDF itself is not published. It is sent to Claude, and deleted from this site once the paper has been handled.</p>
 <label for="reader">Write it for</label>
 <select id="reader" name="reader">' . $options . '</select>
 <label for="focus">Anything to explain with extra care? (optional)</label>
@@ -135,7 +138,7 @@ function form_page(array $config, string $error = '', bool $owner = false): void
 <label for="email">Email me when it is ready (optional)</label>
 <input id="email" name="email" type="email" maxlength="200" autocomplete="email" value="' . $old('email') . '" aria-describedby="email-help">
 <p class="fine" id="email-help">You get one message, and then your address is deleted. It is not published or sent to Claude.</p>
-<label class="check"><input type="checkbox" name="consent" value="yes" required> <span>This paper is already public, or I am an author and agree to a public explainer. It is not confidential or under anonymous review.</span></label>
+<label class="check"><input type="checkbox" name="consent" value="yes" required> <span>I agree that the explainer will be published for everyone to read. The paper is already public or I am one of its authors, and it is not confidential or under anonymous review.</span></label>
 <p class="fine">The paper is sent to Anthropic\'s Claude, which may keep it for 30 days. You can submit ' . $per_day . ' papers a day.</p>'
 . ($owner
     ? '<label for="key">Owner\'s key</label><input id="key" name="key" type="password" autocomplete="off">'
@@ -234,7 +237,7 @@ function submit(array $config): string {
         throw new Problem('The link has to be to arXiv, ECCC or the IACR ePrint archive. For a paper from somewhere else, choose its PDF.');
     }
     if ($text('consent') !== 'yes') {
-        throw new Problem('Please confirm that the paper can have a public explainer.');
+        throw new Problem('Please check the box to agree that the explainer will be public.');
     }
     $email = $text('email');
     if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {

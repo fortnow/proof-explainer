@@ -158,7 +158,7 @@ def test_pdf_reaches_the_worker_and_is_deleted(site, monkeypatch, world, tmp_pat
 
 @pytest.mark.parametrize("fields,words", [
     ({"link": "https://example.com/p.pdf"}, "has to be to arXiv"), ({"link": ""}, "Give a link"),
-    ({"consent": ""}, "Please confirm"), ({"cf-turnstile-response": "bot"}, "are human"),
+    ({"consent": ""}, "Please check the box"), ({"cf-turnstile-response": "bot"}, "are human"),
     ({"cf-turnstile-response": ""}, "are human"), ({"key": "guess", "cf-turnstile-response": ""}, "are human"),
     ({"email": "ann@example.com, bob@example.com"}, "does not look right"),
     ({"email": "nobody"}, "does not look right"),
