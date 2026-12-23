@@ -1,6 +1,8 @@
 {
  "halted": null,
- "free": {},
+ "free": {
+  "turned away": 1
+ },
  "entries": [
   {
    "time": "2026-12-23T17:45:13+00:00",
