@@ -274,13 +274,32 @@ function submit(array $config): string {
     });
 }
 
+/** Ask GitHub to start now, if a token for that has been put in the data folder.
+ *  Otherwise the paper waits for the next time the explainer looks in. */
+function wake(): void {
+    $token = trim((string)@file_get_contents(folder() . '/github-token.txt'));
+    if ($token === '') {
+        return;
+    }
+    $c = curl_init(getenv('PROOF_EXPLAINER_GITHUB') ?:
+        'https://api.github.com/repos/fortnow/proof-explainer/actions/workflows/explain.yml/dispatches');
+    curl_setopt_array($c, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10,
+        CURLOPT_POSTFIELDS => '{"ref":"main"}', CURLOPT_HTTPHEADER => ['Accept: application/vnd.github+json',
+            "Authorization: Bearer $token", 'User-Agent: proof-explainer']]);
+    curl_exec($c);
+    if (curl_getinfo($c, CURLINFO_RESPONSE_CODE) >= 300) {
+        error_log('proof-explainer: GitHub did not accept the token');
+    }
+}
+
 // ---------------------------------------------------------------- the explainer's side
 
 /** Send the one message. It holds nothing the submitter typed, since the address may not be theirs. */
-function tell(string $email, string $id, bool $done): void {
-    $page = 'https://' . $_SERVER['HTTP_HOST'] . strtok($_SERVER['REQUEST_URI'], '?') . "?id=$id";
+function tell(string $email, string $id, string $explainer): void {
+    $done = $explainer !== '';
+    $link = $explainer ?: 'https://' . $_SERVER['HTTP_HOST'] . strtok($_SERVER['REQUEST_URI'], '?') . "?id=$id";
     $text = ($done ? "The explainer for the paper you submitted is ready:" :
-        "The paper you submitted could not be explained. The reason is here:") . "\r\n\r\n$page\r\n\r\n" .
+        "The paper you submitted could not be explained. The reason is here:") . "\r\n\r\n$link\r\n\r\n" .
         "This is the only message you will get, and your address has been deleted from the site.\r\n" .
         "If you did not submit a paper, someone entered your address by mistake and you can ignore this.\r\n";
     $from = 'proof-explainer@fortnow.com';
@@ -335,7 +354,7 @@ function api(array $config, string $action): void {
             return $email;
         });
         if ($email !== '') {
-            tell($email, $id, $body['status'] === 'done');
+            tell($email, $id, $body['status'] === 'done' ? $body['url'] : '');
         }
         header('Content-Type: application/json');
         echo '{"ok":true}';
@@ -385,6 +404,7 @@ if (!$config) {
             throw new Problem('The PDF is too large.');
         }
         $id = submit($config);
+        wake();
         header("Location: ?id=$id", true, 303);
     } catch (Problem $problem) {
         http_response_code(422);

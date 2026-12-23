@@ -21,9 +21,10 @@ PDF = b"%PDF-1.4 a paper"
 
 
 class Turnstile(BaseHTTPRequestHandler):
-    """Accepts the token "human"."""
+    """Stands in for Cloudflare, accepting the token "human", and for GitHub at /dispatch."""
     def do_POST(self):
         body = self.rfile.read(int(self.headers["Content-Length"])).decode()
+        self.server.seen.append((self.path, self.headers.get("Authorization"), body))
         self.send_response(200)
         self.end_headers()
         self.wfile.write(json.dumps({"success": "response=human" in body}).encode())
@@ -37,6 +38,7 @@ def site(tmp_path, monkeypatch):
     shutil.copytree(WEB, tmp_path / "web")
     (tmp_path / "web" / "setup-code.php").write_text("<?php return 'a-long-setup-code-1';")
     human = HTTPServer(("127.0.0.1", 0), Turnstile)
+    human.seen = []
     threading.Thread(target=human.serve_forever, daemon=True).start()
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
@@ -47,11 +49,13 @@ def site(tmp_path, monkeypatch):
     php = subprocess.Popen(
         ["php", "-d", f"sendmail_path={sendmail}", "-S", f"127.0.0.1:{port}", "-t", str(tmp_path / "web")],
         env={"PATH": "/usr/bin:/bin", "PROOF_EXPLAINER_DIR": str(tmp_path / "data"),
-             "PROOF_EXPLAINER_VERIFY": f"http://127.0.0.1:{human.server_port}/"},
+             "PROOF_EXPLAINER_VERIFY": f"http://127.0.0.1:{human.server_port}/",
+             "PROOF_EXPLAINER_GITHUB": f"http://127.0.0.1:{human.server_port}/dispatch"},
         stderr=subprocess.DEVNULL)
     url = f"http://127.0.0.1:{port}/"
     monkeypatch.setenv("NO_PROXY", "127.0.0.1")
     monkeypatch.setattr(page, "URL", url)
+    monkeypatch.setattr(Turnstile, "seen", human.seen, raising=False)
     for _ in range(50):
         try:
             requests.get(url)
@@ -127,8 +131,18 @@ def test_one_email_and_the_address_stays_on_the_site(site, monkeypatch, world, t
         desk.reply(ref, "Ready: https://x.example/a.html", done=True)
     desk.reply(ref, "Ready: https://x.example/a.html", done=True)
     mail = (tmp_path / "mail").read_text()
-    assert mail.count("To: ann@example.com") == 1 and words in mail and sent.url.split("?")[1] in mail
+    assert mail.count("To: ann@example.com") == 1 and words in mail
+    assert ("https://x.example/a.html" if answers else sent.url.split("?")[1]) in mail
     assert not any("ann@" in f.read_text() for f in (tmp_path / "data").rglob("*.json"))
+
+
+def test_a_paper_starts_the_action_when_there_is_a_token(site, monkeypatch, world, tmp_path):
+    set_up(site, monkeypatch).waiting(world.ledger)
+    submit(site)
+    assert all(path != "/dispatch" for path, _, _ in Turnstile.seen)
+    (tmp_path / "data" / "github-token.txt").write_text("tok\n")
+    assert "waiting" in submit(site).text
+    assert Turnstile.seen[-1] == ("/dispatch", "Bearer tok", '{"ref":"main"}')
 
 
 def test_pdf_reaches_the_worker_and_is_deleted(site, monkeypatch, world, tmp_path):
