@@ -34,8 +34,11 @@ class Cost:
         for u in message.usage.iterations or [message.usage]:
             model = getattr(u, "model", None) or message.model
             fresh, write, read, out = PRICES.get(model, dearest)
-            self.usd += (u.input_tokens * fresh + (u.cache_creation_input_tokens or 0) * write
-                         + (u.cache_read_input_tokens or 0) * read + u.output_tokens * out) / 1e6
+            usd = (u.input_tokens * fresh + (u.cache_creation_input_tokens or 0) * write
+                   + (u.cache_read_input_tokens or 0) * read + u.output_tokens * out) / 1e6
+            self.usd += usd
+            print(f"{model}: {u.input_tokens} in, {u.cache_creation_input_tokens or 0} cached, "
+                  f"{u.cache_read_input_tokens or 0} reread, {u.output_tokens} out, ${usd:.2f}")
         self.models.add(message.model)
 
 
