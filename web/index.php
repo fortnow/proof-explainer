@@ -120,7 +120,7 @@ function form_page(array $config, string $error = '', bool $owner = false): void
     $per_day = (int)($state['per_day'] ?? 2);
     page('Submit a paper', '<h1>Submit a paper</h1>
 <p class="lead">Claude will write out the paper\'s main proof so that you can see why it works.</p>
-<p><strong>The explainer will be public.</strong> Anyone will be able to read it on this service\'s website and on GitHub, along with the paper\'s title and authors. Your name and email address are not shown.</p>
+<p><strong>The explainer will be public.</strong> Anyone will be able to read it on this service\'s website and on GitHub, along with the paper\'s title and authors. It will not say who submitted the paper.</p>
 <p><strong>Please use this only if you do not have a paid Claude account.</strong> If you have one, you can give Claude the paper yourself, and leave this credit for people who can\'t.</p>
 <p>Cryptography papers are welcome but might not go through, because Claude\'s safety filters sometimes decline them.</p>'
 . ($error !== '' ? '<p class="error" role="alert">' . h($error) . '</p>' : '') . '
