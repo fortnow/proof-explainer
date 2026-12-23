@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 180
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.redeploy.outputs.page_url }}
     env:
       GITHUB_TOKEN: ${{ github.token }}
     steps:
@@ -50,5 +50,12 @@ jobs:
         with:
           path: _site
       - id: deploy
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: Wait before publishing again   # GitHub sometimes cannot find the upload yet
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - id: redeploy
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
       - run: python -m explainer notify
