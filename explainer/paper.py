@@ -115,8 +115,8 @@ def from_bytes(source: Source, pdf: bytes) -> Paper:
         raise PaperError("The PDF could not be opened. It may be damaged or encrypted.") from e
     if pages > LIMITS["max_pages"]:
         raise PaperError(f"The paper has {pages} pages and the limit is {LIMITS['max_pages']}.")
-    # arXiv prints the number and version in the margin of page one, so an uploaded copy
-    # of an arXiv paper is recognized, and a link without a version gets one.
+    # arXiv prints the number and version in the margin of page one, so a link without a
+    # version gets one. An uploaded copy claims to be that paper; see upload().
     stamp = STAMP.search(first)
     if stamp and (not source.key or source.key == find(stamp[0]).key):
         source = find(stamp[0])
@@ -128,6 +128,14 @@ def from_bytes(source: Source, pdf: bytes) -> Paper:
 
 def fetch(source: Source) -> Paper:
     try:
-        return from_bytes(source, _get(source.pdf_url))
+        paper = from_bytes(source, _get(source.pdf_url))
+        return paper if source.key else upload(paper.pdf)
     except requests.RequestException as e:
         raise PaperError("The paper could not be downloaded. Try attaching the PDF.") from e
+
+
+def upload(pdf: bytes) -> Paper:
+    """Read a PDF that came from the submitter. Anyone can print an arXiv number on a PDF of
+    their own, so if there is one, arXiv's copy is the one that gets explained."""
+    paper = from_bytes(Source("", "", ""), pdf)
+    return fetch(paper.source) if paper.source.page_url else paper

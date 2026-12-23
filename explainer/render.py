@@ -88,7 +88,7 @@ def save(key: str, meta: dict, body: str) -> str:
     when it is submitted again, is kept inside the file."""
     name = file_name(meta["title"])
     note = (f"*An AI-written explainer of [the paper]({meta['paper_url']}). " if meta["paper_url"]
-            else "*An AI-written explainer of an uploaded paper. ")
+            else "*An AI-written explainer of an uploaded PDF, whose authorship has not been checked. ")
     note += "It has not been checked by a person and may contain mistakes.*"
     head = {"key": key} | {k: to_github(v) if isinstance(v, str) else v for k, v in meta.items()}
     (STORE / f"{name}.md").write_text(
@@ -138,7 +138,7 @@ MATHJAX = os.environ.get("MATHJAX_URL",
 
 def _explainer_page(meta: dict, body: str, key: str) -> str:
     paper = (f'<a href="{html.escape(meta["paper_url"])}">Read the paper</a>'
-             if meta["paper_url"] else "The paper was uploaded by its submitter")
+             if meta["paper_url"] else "This was made from an uploaded PDF, and its authorship has not been checked")
     problem = f"{REPO_URL}/issues/new?template=problem.yml&amp;title={html.escape(key)}"
     return _page(re.sub(r"[$`\\]", "", meta["title"]), f"""<article>
 <h1>{to_html(meta["title"], inline=True)}</h1>
@@ -169,6 +169,10 @@ def _status() -> str:
             f'expires on January 6, 2027. {left}% of it is left.</p>')
 
 
+def _origin(meta: dict) -> str:
+    return "" if meta.get("paper_url") else " (from an uploaded PDF)"
+
+
 def update_readme(items: list[tuple]):
     """Rewrite the list of explainers in the README, between its two marker comments."""
     def plain(text):
@@ -176,7 +180,7 @@ def update_readme(items: list[tuple]):
 
     owner, name = REPO.split("/")
     lines = [f"- [{plain(m['title'])}](https://{owner.lower()}.github.io/{name}/papers/{key}.html), "
-             f"{plain(m['authors'])}" for _, key, m in items]
+             f"{plain(m['authors'])}{_origin(m)}" for _, key, m in items]
     path = ROOT / "README.md"
     text = path.read_text(encoding="utf-8")
     start, end = "<!-- explainers -->", "<!-- end -->"
@@ -207,7 +211,7 @@ def build():
     update_readme(items)
     listing = "\n".join(
         f'<li><a href="papers/{key}.html">{to_html(m["title"], inline=True)}</a>'
-        f'<span class="authors">{to_html(m["authors"], inline=True)}</span>'
+        f'<span class="authors">{to_html(m["authors"], inline=True)}{_origin(m)}</span>'
         f'<p>{to_html(m["summary"], inline=True)}</p></li>'
         for _, key, m in items)
     main = f"""<h1>{html.escape(CONFIG["site"]["title"])}</h1>

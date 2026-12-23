@@ -30,11 +30,13 @@ def existing(key: str, top: list[str] = []) -> str:
     """The reply to give if this paper has been explained already, or an empty string.
 
     A paper is recognized by its arXiv, ECCC or ePrint number whatever the version, by its
-    file, or by an explained paper's title appearing at the top of its first page.
+    file, or by an explained paper's title appearing at the top of its first page. The title
+    does not count if that explainer was made from an uploaded PDF, since anyone could upload
+    a fake under a real paper's title to keep the real one out.
     """
     for path in render.STORE.glob("*.md"):
         meta, _ = render.load(path)
-        if meta["key"] == key or papers.has_title(top, meta["title"]):
+        if meta["key"] == key or meta["paper_url"] and papers.has_title(top, meta["title"]):
             text = f"This paper is already explained: {site_link(path.stem)}"
             if meta["paper_url"]:
                 text += f"\n\nThe explainer was made from {meta['paper_url']}."
@@ -101,7 +103,7 @@ def process(gh: GitHub | Page, claude, ledger: Ledger, issue: dict) -> bool:
             gh.reply(number, found, done=True)
             return False
         check_visitor(ledger, issue, gh)
-        paper = papers.from_bytes(source, issue["pdf"]()) if "pdf" in issue else papers.fetch(source)
+        paper = papers.upload(issue["pdf"]()) if "pdf" in issue else papers.fetch(source)
         key = paper.source.key
         if found := existing(key, paper.top):
             gh.reply(number, found, done=True)

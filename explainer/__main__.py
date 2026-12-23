@@ -14,7 +14,7 @@ def try_one(what: str):
     from .worker import DEFAULT_LEVEL, LEVELS
 
     path = Path(what)
-    paper = (papers.from_bytes(papers.Source("", "", ""), path.read_bytes())
+    paper = (papers.upload(path.read_bytes())
              if path.is_file() else papers.fetch(papers.find(what)))
     claude, cost, level = write.client(), write.Cost(), LEVELS[DEFAULT_LEVEL]
     print(f"{paper.pages} pages, at most ${write.worst_case(claude, paper, level, ''):.2f}")

@@ -1,4 +1,5 @@
 """Run with: python -m pytest. Nothing here calls the network or a paid API."""
+import io
 import json
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace as NS
@@ -169,6 +170,43 @@ def test_same_paper_is_not_paid_for_twice(world, second):
     assert claude.calls == 0 and "already explained" in gh.replies[0][1]
 
 
+def pdf(first_line):
+    """A one-page PDF with this text on it."""
+    from pypdf import PdfWriter
+    from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+    w = PdfWriter()
+    p = w.add_blank_page(600, 800)
+    font = DictionaryObject({NameObject("/Type"): NameObject("/Font"),
+                             NameObject("/Subtype"): NameObject("/Type1"),
+                             NameObject("/BaseFont"): NameObject("/Helvetica")})
+    p[NameObject("/Resources")] = DictionaryObject(
+        {NameObject("/Font"): DictionaryObject({NameObject("/F1"): font})})
+    s = DecodedStreamObject()
+    s.set_data(f"BT /F1 12 Tf 50 700 Td ({first_line}) Tj ET".encode())
+    p[NameObject("/Contents")] = w._add_object(s)
+    out = io.BytesIO()
+    w.write(out)
+    return out.getvalue()
+
+
+def test_an_arxiv_number_on_an_upload_is_not_believed(monkeypatch):
+    real, asked = pdf("arXiv:2608.17429v2 The Real Paper"), []
+    monkeypatch.setattr(paper, "_get", lambda url: asked.append(url) or real)
+    got = paper.upload(pdf("arXiv:2608.17429v2 A Fake"))
+    assert got.pdf == real and got.source.key == "arxiv-2608.17429"
+    assert asked == ["https://arxiv.org/pdf/2608.17429v2"]
+    plain = paper.upload(pdf("No Number Here"))
+    assert plain.source.key.startswith("upload-") and not plain.source.page_url and len(asked) == 1
+
+
+def test_an_upload_cannot_block_the_real_paper_by_its_title(world):
+    gh = FakeGitHub()
+    upload = "https://github.com/user-attachments/files/9/fake.pdf"
+    assert worker.process(gh, FakeClaude(GOOD, CHECKED), world.ledger, issue(1, "eve", upload))
+    assert worker.process(gh, FakeClaude(GOOD, CHECKED), world.ledger, issue(2))
+    assert not worker.process(gh, FakeClaude(), world.ledger, issue(3, "bob", upload))
+
+
 def test_expositions_are_found_by_title(world, monkeypatch):
     assert all((render.EXPOSITIONS / x["file"]).exists() for x in render.expositions())
     monkeypatch.setattr(paper, "fetch", lambda s: paper.Paper(s, b"%PDF-", 9,
@@ -264,7 +302,8 @@ def test_readme_lists_the_explainers(tmp_path, monkeypatch):
     readme = tmp_path / "README.md"
     readme.write_text("top\n<!-- explainers -->\n- old\n<!-- end -->\nbottom\n")
     monkeypatch.setattr(render, "ROOT", tmp_path)
-    render.update_readme([("2026-12-23", "arxiv-1", {"title": "On $`\\mathrm{P}`$ [x]", "authors": "A"})])
+    render.update_readme([("2026-12-23", "arxiv-1", {"title": "On $`\\mathrm{P}`$ [x]", "authors": "A",
+                                                   "paper_url": "https://x"})])
     text = readme.read_text()
     assert "- [On P \\[x\\]](https://" in text and "/papers/arxiv-1.html), A\n<!-- end -->" in text
     assert "old" not in text and text.startswith("top") and text.endswith("bottom\n")
