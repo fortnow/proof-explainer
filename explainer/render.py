@@ -133,6 +133,8 @@ def _status() -> str:
     ledger, budget = Ledger(), CONFIG["budget"]
     if ledger.halted or now() >= budget["closes"] or ledger.spent >= budget["total_usd"] - 1:
         return "<p>Submissions are closed. The finished explainers stay here.</p>"
+    if not CONFIG["open_to_everyone"]:
+        return "<p>Submissions open soon.</p>"
     left = round(100 * (1 - ledger.spent / budget["total_usd"]))
     return (f'<p><a class="button" href="{SUBMIT_URL}">Submit a paper</a></p>'
             f'<p class="fine">You need a GitHub account. This runs on promotional API credit that '

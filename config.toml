@@ -1,5 +1,8 @@
 # Everything you might want to change is here.
 
+# false: only the repository owner can submit. Set to true to let everyone in.
+open_to_everyone = false
+
 [budget]
 total_usd = 190.0            # hard stop, kept under the $200 so other use does not reach your own money
 per_day_usd = 40.0           # so a burst of requests cannot use everything before you notice

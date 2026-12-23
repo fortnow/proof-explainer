@@ -85,6 +85,9 @@ def process(gh: GitHub, claude, ledger: Ledger, issue: dict) -> bool:
             gh.reply(number, found, done=True)
             return False
         if login.lower() != gh.owner.lower():
+            if not CONFIG["open_to_everyone"]:
+                raise Refused("The explainer is not open for submissions yet. "
+                              "Please try again soon.")
             check_account(gh, login)
             ledger.check_user(login)
         paper = papers.fetch(source)

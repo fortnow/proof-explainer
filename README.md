@@ -26,8 +26,8 @@ Every request and its cost is in [`data/ledger.json`](data/ledger.json).
 1. In the [Claude Console](https://platform.claude.com/settings/keys), create an API key for this project alone, so that you can turn it off by itself.
 2. In the repository, go to Settings, then Secrets and variables, then Actions, and add the key as a secret named `ANTHROPIC_API_KEY`.
 3. In Settings, then Pages, set the source to GitHub Actions.
-4. Make the repository public.
-5. In the Actions tab, run "Explain papers" once by hand. This publishes the site.
+4. In the Actions tab, run "Explain papers" once by hand. This publishes the site.
+5. Submit a paper yourself to test it. Then set `open_to_everyone = true` in `config.toml` to let others submit.
 
 To stop taking papers, disable the "Explain papers" workflow in the Actions tab, or delete the key. To have a paper explained again, delete its file in `explainers/`. To keep someone out, block them on GitHub.
 

@@ -122,6 +122,7 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(paper, "fetch", lambda s: paper.Paper(
         s if s.key else paper.Source("upload-1", "", ""), b"%PDF-", 5, ["atitlelongenoughtomatch"]))
     monkeypatch.setitem(CONFIG["budget"], "closes", datetime(2100, 1, 1, tzinfo=timezone.utc))
+    monkeypatch.setitem(CONFIG, "open_to_everyone", True)
     return NS(ledger=ledger.Ledger(path), pushes=pushes, store=tmp_path / "explainers")
 
 
@@ -192,6 +193,14 @@ def test_limits(world, past, words):
     gh, claude = FakeGitHub(), FakeClaude()
     worker.process(gh, claude, world.ledger, issue())
     assert claude.calls == 0 and words in gh.replies[0][1]
+
+
+def test_only_the_owner_before_opening(world, monkeypatch):
+    monkeypatch.setitem(CONFIG, "open_to_everyone", False)
+    gh, claude = FakeGitHub(), FakeClaude(GOOD, CHECKED)
+    worker.process(gh, claude, world.ledger, issue(1))
+    assert claude.calls == 0 and "not open" in gh.replies[0][1]
+    assert worker.process(gh, claude, world.ledger, issue(2, "fortnow"))
 
 
 def test_closing_time(world, monkeypatch):
