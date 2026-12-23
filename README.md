@@ -15,8 +15,8 @@ Requests, attached PDFs and explainers are all public. Do not submit a confident
 ## Explained so far
 
 <!-- explainers -->
-- [An Oracle Where No #P Function f Has P^f = P^NP](https://fortnow.github.io/proof-explainer/papers/upload-0f4a5c807a41.html), Lance Fortnow
-- [Complexity Limitations on Quantum Computation](https://fortnow.github.io/proof-explainer/papers/arxiv-cs-9811023.html), Lance Fortnow, John Rogers
+- [Complexity Limitations on Quantum Computation](https://fortnow.github.io/proof-explainer/papers/complexity-limitations-on-quantum-computation.html), Lance Fortnow, John Rogers
+- [An Oracle Where No #P Function f Has P^f = P^NP](https://fortnow.github.io/proof-explainer/papers/an-oracle-where-no-sharp-p-function-f-has-p-f-p-np.html), Lance Fortnow
 <!-- end -->
 
 ### Longer expositions

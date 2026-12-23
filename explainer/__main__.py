@@ -20,12 +20,12 @@ def try_one(what: str):
     print(f"{paper.pages} pages, at most ${write.worst_case(claude, paper, level, ''):.2f}")
     e = write.explain(claude, paper, level, "", cost)
     key = paper.source.key
-    render.save(key, {"title": e.title, "authors": e.authors, "summary": e.summary,
+    name = render.save(key, {"title": e.title, "authors": e.authors, "summary": e.summary,
                       "paper_url": paper.source.page_url, "date": date.today().isoformat(),
                       "model": ", ".join(sorted(cost.models))}, e.body)
     render.build()
     print(f"Cost ${cost.usd:.2f}, {e.corrections} corrections by the checker.")
-    print(f"Open {render.SITE / 'papers' / (key + '.html')}")
+    print(f"Open {render.SITE / 'papers' / (name + '.html')}")
 
 
 def main():

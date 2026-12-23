@@ -23,8 +23,8 @@ def site(gh: GitHub) -> str:
     return f"https://{gh.owner.lower()}.github.io/{gh.repo.split('/')[1]}"
 
 
-def site_link(gh: GitHub, key: str) -> str:
-    return f"{site(gh)}/papers/{key}.html"
+def site_link(gh: GitHub, name: str) -> str:
+    return f"{site(gh)}/papers/{name}.html"
 
 
 def existing(gh: GitHub, key: str, top: list[str] = []) -> str:
@@ -35,7 +35,7 @@ def existing(gh: GitHub, key: str, top: list[str] = []) -> str:
     """
     for path in render.STORE.glob("*.md"):
         meta, _ = render.load(path)
-        if path.stem == key or papers.has_title(top, meta["title"]):
+        if meta["key"] == key or papers.has_title(top, meta["title"]):
             text = f"This paper is already explained: {site_link(gh, path.stem)}"
             if meta["paper_url"]:
                 text += f"\n\nThe explainer was made from {meta['paper_url']}."
@@ -104,7 +104,7 @@ def process(gh: GitHub, claude, ledger: Ledger, issue: dict) -> bool:
         push(f"Reserve credit for #{number}")
 
         e = write.explain(claude, paper, level, focus, cost)
-        render.save(key, {"title": e.title, "authors": e.authors, "summary": e.summary,
+        entry["file"] = render.save(key, {"title": e.title, "authors": e.authors, "summary": e.summary,
                           "paper_url": paper.source.page_url, "date": now().date().isoformat(),
                           "model": ", ".join(sorted(cost.models))}, e.body)
         ledger.settle(entry, cost.usd, "done")
@@ -150,8 +150,8 @@ def notify():
     gh, ledger = GitHub(), Ledger()
     for e in ledger.entries:
         if e["status"] == "done" and not e.get("told"):
-            meta, _ = render.load(render.STORE / f"{e['key']}.md")
-            gh.reply(e["issue"], f"Your explainer is ready: {site_link(gh, e['key'])}\n\n"
+            meta, _ = render.load(render.STORE / f"{e['file']}.md")
+            gh.reply(e["issue"], f"Your explainer is ready: {site_link(gh, e['file'])}\n\n"
                      "It was written by AI and no person has checked it, so trust the paper over "
                      "the explainer.", done=True, title=issue_title(meta["title"]))
             e["told"] = True

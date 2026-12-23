@@ -148,7 +148,8 @@ def test_success_reserves_before_paying_and_applies_check(world):
     assert first["status"] == "reserved" and first["usd"] > 3
     done = world.ledger.entries[0]
     assert done["status"] == "done" and done["usd"] == pytest.approx(1.2008)
-    meta, body = render.load(world.store / "arxiv-2608.17429.md")
+    meta, body = render.load(world.store / "a-title-long-enough-to-match.md")
+    assert meta["key"] == "arxiv-2608.17429" and done["file"] == "a-title-long-enough-to-match"
     assert "be right" in body and meta["authors"] == "A. Author"
     assert gh.replies == []    # told only after the site is published
 
@@ -263,3 +264,11 @@ def test_readme_lists_the_explainers(tmp_path, monkeypatch):
     text = readme.read_text()
     assert "- [On P \\[x\\]](https://" in text and "/papers/arxiv-1.html), A\n<!-- end -->" in text
     assert "old" not in text and text.startswith("top") and text.endswith("bottom\n")
+
+
+def test_file_names(world):
+    title = "An Oracle Where No $`\\#\\mathrm{P}`$ Function: G\u00f6del's Case"
+    assert render.file_name(title) == "an-oracle-where-no-sharp-p-function-godels-case"
+    meta = {"title": title, "authors": "", "summary": "", "paper_url": ""}
+    names = [render.save(f"k{i}", meta, "x") for i in range(3)]
+    assert names[1:] == [names[0] + "-2", names[0] + "-3"]

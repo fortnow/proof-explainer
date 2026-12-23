@@ -9,6 +9,7 @@ import os
 import re
 import shutil
 import tomllib
+import unicodedata
 from pathlib import Path
 
 from markdown_it import MarkdownIt
@@ -66,15 +67,34 @@ def to_html(text: str, inline=False) -> str:
                   lambda m: f"\\({html.escape(math[int(m[1])])}\\)", out)
 
 
-def save(key: str, meta: dict, body: str):
+def file_name(title: str) -> str:
+    """A readable file name made from the paper's title, not yet used by another paper."""
+    words = issue_title(title).replace("#", " sharp ")
+    words = unicodedata.normalize("NFKD", words).encode("ascii", "ignore").decode().lower()
+    name = ""
+    for word in re.findall(r"[a-z0-9]+", words.replace("'", "")):
+        if len(name) + len(word) > 70:
+            break
+        name += "-" * bool(name) + word
+    name = name or "paper"
+    taken = {p.stem for p in STORE.glob("*.md")}
+    choices = [name] + [f"{name}-{i}" for i in range(2, len(taken) + 3)]
+    return next(c for c in choices if c not in taken)
+
+
+def save(key: str, meta: dict, body: str) -> str:
+    """Write an explainer and return its file name. The key, which identifies the paper
+    when it is submitted again, is kept inside the file."""
+    name = file_name(meta["title"])
     note = (f"*An AI-written explainer of [the paper]({meta['paper_url']}). " if meta["paper_url"]
             else "*An AI-written explainer of an uploaded paper. ")
     note += "It has not been checked by a person and may contain mistakes.*"
-    head = {k: to_github(v) if isinstance(v, str) else v for k, v in meta.items()}
-    (STORE / f"{key}.md").write_text(
+    head = {"key": key} | {k: to_github(v) if isinstance(v, str) else v for k, v in meta.items()}
+    (STORE / f"{name}.md").write_text(
         f"<!-- {json.dumps(head, ensure_ascii=False).replace('--', '-\\u002d')} -->\n"
         f"# {head['title']}\n\n{head['authors']}\n\n{note}\n\n<!-- body -->\n\n"
         f"{to_github(body).strip()}\n", encoding="utf-8")
+    return name
 
 
 def expositions() -> list[dict]:
@@ -177,6 +197,10 @@ def build():
         meta, body = load(path)
         (SITE / "papers" / f"{path.stem}.html").write_text(
             _explainer_page(meta, body, path.stem), encoding="utf-8")
+        # The paper's number works as an address too, and leads to the page.
+        (SITE / "papers" / f"{meta['key']}.html").write_text(
+            f'<!DOCTYPE html><meta http-equiv="refresh" content="0; url={path.stem}.html">'
+            f'<a href="{path.stem}.html">The explainer has moved.</a>', encoding="utf-8")
         items.append((meta["date"], path.stem, meta))
     items.sort(key=lambda i: i[:2], reverse=True)
     update_readme(items)
