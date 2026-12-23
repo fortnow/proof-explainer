@@ -145,7 +145,7 @@ def build():
     shutil.rmtree(SITE, ignore_errors=True)
     (SITE / "papers").mkdir(parents=True)
     shutil.copy(Path(__file__).parent / "style.css", SITE)
-    shutil.copytree(EXPOSITIONS, SITE / "expositions", ignore=shutil.ignore_patterns("*.toml"))
+    shutil.copytree(EXPOSITIONS, SITE / "expositions", ignore=shutil.ignore_patterns("*.toml", "*.md"))
     longer = "\n".join(
         f'<li><a href="expositions/{x["file"]}">{html.escape(x["paper"])}</a>'
         f'<span class="authors">{html.escape(x["source"])}. PDF</span></li>'
