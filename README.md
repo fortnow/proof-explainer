@@ -15,6 +15,7 @@ The explainers are public. Do not submit a confidential paper or one under anony
 ## Explained so far
 
 <!-- explainers -->
+- [The Welfare-Stability Equilibrium: Escaping the Prisoner's Dilemma via Individual Subsidies](https://fortnow.github.io/proof-explainer/papers/the-welfare-stability-equilibrium-escaping-the-prisoners-dilemma-via.html), Huaiguang Cai
 - [Superpolynomial arithmetic lower bounds for subset sum polynomials](https://fortnow.github.io/proof-explainer/papers/superpolynomial-arithmetic-lower-bounds-for-subset-sum-polynomials.html), Yilin Liu (from an uploaded PDF)
 - [Sumset Extractors Need 5.23n Gates](https://fortnow.github.io/proof-explainer/papers/sumset-extractors-need-5-23n-gates.html), Claude (from an uploaded PDF)
 - [Optimal-Size Strong Connectivity Preservers under Two Edge Failures in Subcubic Time](https://fortnow.github.io/proof-explainer/papers/optimal-size-strong-connectivity-preservers-under-two-edge-failures-in.html), Wanhee Lee, Chenglin Fan
