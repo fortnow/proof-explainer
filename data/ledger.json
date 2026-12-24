@@ -93,6 +93,14 @@
    "status": "done",
    "file": "an-explicit-exponential-lower-bound-for-boolean-semantic-read-once",
    "told": true
+  },
+  {
+   "time": "2026-12-24T16:27:19+00:00",
+   "user": "page",
+   "key": "arxiv-2612.37030",
+   "issue": "page-0125740f49cc",
+   "usd": 8.3416,
+   "status": "reserved"
   }
  ]
 }
