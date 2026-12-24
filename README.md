@@ -15,6 +15,7 @@ The explainers are public. Do not submit a confidential paper or one under anony
 ## Explained so far
 
 <!-- explainers -->
+- [A Time-Space Lower Bound for a Large Class of Learning Problems](https://fortnow.github.io/proof-explainer/papers/a-time-space-lower-bound-for-a-large-class-of-learning-problems.html), Ran Raz (from an uploaded PDF)
 - [General Context-Free Recognition in Less than Cubic Time](https://fortnow.github.io/proof-explainer/papers/general-context-free-recognition-in-less-than-cubic-time.html), Leslie G. Valiant (from an uploaded PDF)
 - [Complexity Limitations on Quantum Computation](https://fortnow.github.io/proof-explainer/papers/complexity-limitations-on-quantum-computation.html), Lance Fortnow, John Rogers
 - [An Oracle Where No #P Function f Has P^f = P^NP](https://fortnow.github.io/proof-explainer/papers/an-oracle-where-no-sharp-p-function-f-has-p-f-p-np.html), Lance Fortnow

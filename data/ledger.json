@@ -41,7 +41,8 @@
    "issue": "page-630a45f707d9",
    "usd": 0.9828,
    "status": "done",
-   "file": "a-time-space-lower-bound-for-a-large-class-of-learning-problems"
+   "file": "a-time-space-lower-bound-for-a-large-class-of-learning-problems",
+   "told": true
   }
  ]
 }
