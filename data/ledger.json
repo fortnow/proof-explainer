@@ -121,6 +121,14 @@
    "issue": "page-1282a98123f5",
    "usd": 0.3241,
    "status": "not suitable"
+  },
+  {
+   "time": "2026-12-24T18:33:15+00:00",
+   "user": "page",
+   "key": "arxiv-2612.32313",
+   "issue": "page-6115f2cbfe14",
+   "usd": 8.1466,
+   "status": "reserved"
   }
  ]
 }
