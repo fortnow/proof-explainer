@@ -61,7 +61,8 @@
    "issue": "page-d3ee9cc254a2",
    "usd": 3.2398,
    "status": "done",
-   "file": "hilberts-tenth-problem-over-number-fields"
+   "file": "hilberts-tenth-problem-over-number-fields",
+   "told": true
   }
  ]
 }

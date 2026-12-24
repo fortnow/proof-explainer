@@ -16,6 +16,7 @@ The explainers are public. Do not submit a confidential paper or one under anony
 
 <!-- explainers -->
 - [Superpolynomial arithmetic lower bounds for subset sum polynomials](https://fortnow.github.io/proof-explainer/papers/superpolynomial-arithmetic-lower-bounds-for-subset-sum-polynomials.html), Yilin Liu (from an uploaded PDF)
+- [Hilbert's Tenth Problem over Number Fields](https://fortnow.github.io/proof-explainer/papers/hilberts-tenth-problem-over-number-fields.html), Manjul Bhargava, Ashay Burungale
 - [A Time-Space Lower Bound for a Large Class of Learning Problems](https://fortnow.github.io/proof-explainer/papers/a-time-space-lower-bound-for-a-large-class-of-learning-problems.html), Ran Raz (from an uploaded PDF)
 - [General Context-Free Recognition in Less than Cubic Time](https://fortnow.github.io/proof-explainer/papers/general-context-free-recognition-in-less-than-cubic-time.html), Leslie G. Valiant (from an uploaded PDF)
 - [Complexity Limitations on Quantum Computation](https://fortnow.github.io/proof-explainer/papers/complexity-limitations-on-quantum-computation.html), Lance Fortnow, John Rogers
