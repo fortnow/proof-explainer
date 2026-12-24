@@ -71,7 +71,8 @@
    "issue": "page-91107a56ef38",
    "usd": 3.4023,
    "status": "done",
-   "file": "sumset-extractors-need-5-23n-gates"
+   "file": "sumset-extractors-need-5-23n-gates",
+   "told": true
   }
  ]
 }
