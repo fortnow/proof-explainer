@@ -157,6 +157,14 @@
    "status": "done",
    "file": "rabin-games-revisited",
    "told": true
+  },
+  {
+   "time": "2026-12-24T22:41:37+00:00",
+   "user": "page",
+   "key": "upload-2222576c51d1",
+   "issue": "page-ecbf634b96f6",
+   "usd": 6.9654,
+   "status": "reserved"
   }
  ]
 }
