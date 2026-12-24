@@ -111,7 +111,8 @@
    "issue": "page-4ba7e150ea35",
    "usd": 4.5577,
    "status": "done",
-   "file": "an-exact-polynomial-time-algorithm-for-1-5-approximate-nash-equilibria"
+   "file": "an-exact-polynomial-time-algorithm-for-1-5-approximate-nash-equilibria",
+   "told": true
   }
  ]
 }
