@@ -89,8 +89,9 @@
    "user": "page",
    "key": "upload-c280af0c7143",
    "issue": "page-d33a96b383e6",
-   "usd": 6.4201,
-   "status": "reserved"
+   "usd": 2.2173,
+   "status": "done",
+   "file": "an-explicit-exponential-lower-bound-for-boolean-semantic-read-once"
   }
  ]
 }
