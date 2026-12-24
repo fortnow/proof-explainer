@@ -63,6 +63,14 @@
    "status": "done",
    "file": "hilberts-tenth-problem-over-number-fields",
    "told": true
+  },
+  {
+   "time": "2026-12-24T04:40:41+00:00",
+   "user": "page",
+   "key": "upload-828b3af3f58c",
+   "issue": "page-91107a56ef38",
+   "usd": 5.4723,
+   "status": "reserved"
   }
  ]
 }
