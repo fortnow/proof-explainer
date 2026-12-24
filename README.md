@@ -18,6 +18,7 @@ The explainers are public. Do not submit a confidential paper or one under anony
 - [The Welfare-Stability Equilibrium: Escaping the Prisoner's Dilemma via Individual Subsidies](https://fortnow.github.io/proof-explainer/papers/the-welfare-stability-equilibrium-escaping-the-prisoners-dilemma-via.html), Huaiguang Cai
 - [Superpolynomial arithmetic lower bounds for subset sum polynomials](https://fortnow.github.io/proof-explainer/papers/superpolynomial-arithmetic-lower-bounds-for-subset-sum-polynomials.html), Yilin Liu (from an uploaded PDF)
 - [Sumset Extractors Need 5.23n Gates](https://fortnow.github.io/proof-explainer/papers/sumset-extractors-need-5-23n-gates.html), Claude (from an uploaded PDF)
+- [Rabin Games Revisited](https://fortnow.github.io/proof-explainer/papers/rabin-games-revisited.html), Antonio Di Stasio, Moshe Y. Vardi
 - [Optimal-Size Strong Connectivity Preservers under Two Edge Failures in Subcubic Time](https://fortnow.github.io/proof-explainer/papers/optimal-size-strong-connectivity-preservers-under-two-edge-failures-in.html), Wanhee Lee, Chenglin Fan
 - [Hilbert's Tenth Problem over Number Fields](https://fortnow.github.io/proof-explainer/papers/hilberts-tenth-problem-over-number-fields.html), Manjul Bhargava, Ashay Burungale
 - [An Explicit Exponential Lower Bound for Boolean Semantic Read-Once Nondeterministic Branching Programs](https://fortnow.github.io/proof-explainer/papers/an-explicit-exponential-lower-bound-for-boolean-semantic-read-once.html), Chengyao Xiao, Leyu Huang (from an uploaded PDF)
