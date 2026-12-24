@@ -51,7 +51,8 @@
    "issue": "page-ed8e2ce0d50a",
    "usd": 2.2446,
    "status": "done",
-   "file": "superpolynomial-arithmetic-lower-bounds-for-subset-sum-polynomials"
+   "file": "superpolynomial-arithmetic-lower-bounds-for-subset-sum-polynomials",
+   "told": true
   }
  ]
 }
