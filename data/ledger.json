@@ -131,6 +131,14 @@
    "status": "done",
    "file": "a-proof-of-gravers-maximality-conjecture",
    "told": true
+  },
+  {
+   "time": "2026-12-24T19:44:52+00:00",
+   "user": "page",
+   "key": "upload-add2d7c99548",
+   "issue": "page-32f0034b4761",
+   "usd": 5.93,
+   "status": "reserved"
   }
  ]
 }
