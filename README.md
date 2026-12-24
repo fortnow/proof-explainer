@@ -19,6 +19,7 @@ The explainers are public. Do not submit a confidential paper or one under anony
 - [Sumset Extractors Need 5.23n Gates](https://fortnow.github.io/proof-explainer/papers/sumset-extractors-need-5-23n-gates.html), Claude (from an uploaded PDF)
 - [Optimal-Size Strong Connectivity Preservers under Two Edge Failures in Subcubic Time](https://fortnow.github.io/proof-explainer/papers/optimal-size-strong-connectivity-preservers-under-two-edge-failures-in.html), Wanhee Lee, Chenglin Fan
 - [Hilbert's Tenth Problem over Number Fields](https://fortnow.github.io/proof-explainer/papers/hilberts-tenth-problem-over-number-fields.html), Manjul Bhargava, Ashay Burungale
+- [An Explicit Exponential Lower Bound for Boolean Semantic Read-Once Nondeterministic Branching Programs](https://fortnow.github.io/proof-explainer/papers/an-explicit-exponential-lower-bound-for-boolean-semantic-read-once.html), Chengyao Xiao, Leyu Huang (from an uploaded PDF)
 - [A Time-Space Lower Bound for a Large Class of Learning Problems](https://fortnow.github.io/proof-explainer/papers/a-time-space-lower-bound-for-a-large-class-of-learning-problems.html), Ran Raz (from an uploaded PDF)
 - [General Context-Free Recognition in Less than Cubic Time](https://fortnow.github.io/proof-explainer/papers/general-context-free-recognition-in-less-than-cubic-time.html), Leslie G. Valiant (from an uploaded PDF)
 - [Complexity Limitations on Quantum Computation](https://fortnow.github.io/proof-explainer/papers/complexity-limitations-on-quantum-computation.html), Lance Fortnow, John Rogers

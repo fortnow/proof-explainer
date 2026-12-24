@@ -91,7 +91,8 @@
    "issue": "page-d33a96b383e6",
    "usd": 2.2173,
    "status": "done",
-   "file": "an-explicit-exponential-lower-bound-for-boolean-semantic-read-once"
+   "file": "an-explicit-exponential-lower-bound-for-boolean-semantic-read-once",
+   "told": true
   }
  ]
 }
