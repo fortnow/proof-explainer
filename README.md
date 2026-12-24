@@ -16,6 +16,7 @@ The explainers are public. Do not submit a confidential paper or one under anony
 
 <!-- explainers -->
 - [The Welfare-Stability Equilibrium: Escaping the Prisoner's Dilemma via Individual Subsidies](https://fortnow.github.io/proof-explainer/papers/the-welfare-stability-equilibrium-escaping-the-prisoners-dilemma-via.html), Huaiguang Cai
+- [The PCP Theorem by Determinants](https://fortnow.github.io/proof-explainer/papers/the-pcp-theorem-by-determinants.html), Claude (from an uploaded PDF)
 - [Superpolynomial arithmetic lower bounds for subset sum polynomials](https://fortnow.github.io/proof-explainer/papers/superpolynomial-arithmetic-lower-bounds-for-subset-sum-polynomials.html), Yilin Liu (from an uploaded PDF)
 - [Sumset Extractors Need 5.23n Gates](https://fortnow.github.io/proof-explainer/papers/sumset-extractors-need-5-23n-gates.html), Claude (from an uploaded PDF)
 - [Rabin Games Revisited](https://fortnow.github.io/proof-explainer/papers/rabin-games-revisited.html), Antonio Di Stasio, Moshe Y. Vardi
