@@ -147,6 +147,14 @@
    "issue": "page-e2fad914e7d9",
    "usd": 0.1203,
    "status": "not suitable"
+  },
+  {
+   "time": "2026-12-24T21:21:26+00:00",
+   "user": "page",
+   "key": "arxiv-2610.15495",
+   "issue": "page-ec28b47bc07e",
+   "usd": 6.5091,
+   "status": "reserved"
   }
  ]
 }
