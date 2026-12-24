@@ -113,6 +113,14 @@
    "status": "done",
    "file": "an-exact-polynomial-time-algorithm-for-1-5-approximate-nash-equilibria",
    "told": true
+  },
+  {
+   "time": "2026-12-24T16:57:34+00:00",
+   "user": "page",
+   "key": "arxiv-1509.02971",
+   "issue": "page-1282a98123f5",
+   "usd": 6.308,
+   "status": "reserved"
   }
  ]
 }
