@@ -195,7 +195,8 @@
    "issue": "page-5db6eec5f1f0",
    "usd": 2.0171,
    "status": "done",
-   "file": "p-np"
+   "file": "p-np",
+   "told": true
   }
  ]
 }

@@ -15,6 +15,7 @@ The explainers are public. Do not submit a confidential paper or one under anony
 ## Explained so far
 
 <!-- explainers -->
+- [P ≠ NP](https://fortnow.github.io/proof-explainer/papers/p-np.html), Vinay Deolalikar (from an uploaded PDF)
 - [Inner Product Is Hard for Depth-Two Threshold Circuits](https://fortnow.github.io/proof-explainer/papers/inner-product-is-hard-for-depth-two-threshold-circuits.html), Claude (from an uploaded PDF)
 - [A Nearly Single-Exponential Algorithm for Directed Feedback Vertex Set](https://fortnow.github.io/proof-explainer/papers/a-nearly-single-exponential-algorithm-for-directed-feedback-vertex-set.html), Jongseo Lee (from an uploaded PDF)
 - [The Welfare-Stability Equilibrium: Escaping the Prisoner's Dilemma via Individual Subsidies](https://fortnow.github.io/proof-explainer/papers/the-welfare-stability-equilibrium-escaping-the-prisoners-dilemma-via.html), Huaiguang Cai
