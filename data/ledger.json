@@ -203,8 +203,9 @@
    "user": "page",
    "key": "upload-4eeb5877d70e",
    "issue": "page-777ef981469c",
-   "usd": 6.423,
-   "status": "reserved"
+   "usd": 2.3409,
+   "status": "done",
+   "file": "an-improved-lower-bound-on-the-size-of-sorting-networks"
   }
  ]
 }
