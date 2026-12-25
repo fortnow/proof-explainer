@@ -16,6 +16,7 @@ The explainers are public. Do not submit a confidential paper or one under anony
 
 <!-- explainers -->
 - [Inner Product Is Hard for Depth-Two Threshold Circuits](https://fortnow.github.io/proof-explainer/papers/inner-product-is-hard-for-depth-two-threshold-circuits.html), Claude (from an uploaded PDF)
+- [A Nearly Single-Exponential Algorithm for Directed Feedback Vertex Set](https://fortnow.github.io/proof-explainer/papers/a-nearly-single-exponential-algorithm-for-directed-feedback-vertex-set.html), Jongseo Lee (from an uploaded PDF)
 - [The Welfare-Stability Equilibrium: Escaping the Prisoner's Dilemma via Individual Subsidies](https://fortnow.github.io/proof-explainer/papers/the-welfare-stability-equilibrium-escaping-the-prisoners-dilemma-via.html), Huaiguang Cai
 - [The PCP Theorem by Determinants](https://fortnow.github.io/proof-explainer/papers/the-pcp-theorem-by-determinants.html), Claude (from an uploaded PDF)
 - [Superpolynomial arithmetic lower bounds for subset sum polynomials](https://fortnow.github.io/proof-explainer/papers/superpolynomial-arithmetic-lower-bounds-for-subset-sum-polynomials.html), Yilin Liu (from an uploaded PDF)

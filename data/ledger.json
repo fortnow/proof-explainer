@@ -185,7 +185,8 @@
    "issue": "page-87ad56e5e706",
    "usd": 2.6808,
    "status": "done",
-   "file": "a-nearly-single-exponential-algorithm-for-directed-feedback-vertex-set"
+   "file": "a-nearly-single-exponential-algorithm-for-directed-feedback-vertex-set",
+   "told": true
   }
  ]
 }
