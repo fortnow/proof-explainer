@@ -205,7 +205,8 @@
    "issue": "page-777ef981469c",
    "usd": 2.3409,
    "status": "done",
-   "file": "an-improved-lower-bound-on-the-size-of-sorting-networks"
+   "file": "an-improved-lower-bound-on-the-size-of-sorting-networks",
+   "told": true
   }
  ]
 }
