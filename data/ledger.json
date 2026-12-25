@@ -175,7 +175,8 @@
    "issue": "page-2c1bee914cc7",
    "usd": 6.4479,
    "status": "done",
-   "file": "inner-product-is-hard-for-depth-two-threshold-circuits"
+   "file": "inner-product-is-hard-for-depth-two-threshold-circuits",
+   "told": true
   }
  ]
 }
