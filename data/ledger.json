@@ -167,6 +167,14 @@
    "status": "done",
    "file": "the-pcp-theorem-by-determinants",
    "told": true
+  },
+  {
+   "time": "2026-12-25T01:16:27+00:00",
+   "user": "page",
+   "key": "upload-74a40dda7271",
+   "issue": "page-2c1bee914cc7",
+   "usd": 9.5792,
+   "status": "reserved"
   }
  ]
 }
