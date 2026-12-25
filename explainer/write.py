@@ -12,6 +12,9 @@ from .paper import Paper
 MODEL = CONFIG["model"]
 PRICES = CONFIG["prices"]
 PROMPTS = Path(__file__).parent / "prompts"
+# Declining before writing anything is free, except for these reasons:
+# https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/pricing
+BILLED = ("bio", "frontier_llm", "reasoning_extraction")
 BETAS = ["server-side-fallback-2026-07-01"]
 
 
@@ -31,14 +34,19 @@ class Cost:
     def add(self, message):
         """Price each attempt, since a refused request can be rerun on another model."""
         dearest = max(PRICES.values(), key=lambda p: p[3])
-        for u in message.usage.iterations or [message.usage]:
+        # There is one fallback block for each attempt that was declined, in order.
+        why = [b.trigger.category or "no category" for b in message.content if b.type == "fallback"]
+        for n, u in enumerate(message.usage.iterations or [message.usage]):
             model = getattr(u, "model", None) or message.model
             fresh, write, read, out = PRICES.get(model, dearest)
             usd = (u.input_tokens * fresh + (u.cache_creation_input_tokens or 0) * write
                    + (u.cache_read_input_tokens or 0) * read + u.output_tokens * out) / 1e6
+            declined = f", declined ({why[n]})" if n < len(why) else ""
+            if declined and not u.output_tokens and why[n] not in BILLED:
+                usd = 0.0
             self.usd += usd
             print(f"{model}: {u.input_tokens} in, {u.cache_creation_input_tokens or 0} cached, "
-                  f"{u.cache_read_input_tokens or 0} reread, {u.output_tokens} out, ${usd:.2f}")
+                  f"{u.cache_read_input_tokens or 0} reread, {u.output_tokens} out, ${usd:.2f}{declined}")
         self.models.add(message.model)
 
 

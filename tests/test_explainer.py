@@ -67,10 +67,12 @@ def test_edits_apply_only_when_unambiguous():
 def test_cost_prices_each_attempt():
     use = dict(input_tokens=1_000_000, cache_creation_input_tokens=0, cache_read_input_tokens=0,
                output_tokens=0)
-    c = write.Cost()
-    c.add(NS(model="claude-opus-4-8", usage=NS(iterations=[
-        NS(model="claude-opus-5-6", **use), NS(model="claude-opus-4-8", **use)])))
-    assert c.usd == pytest.approx(9.0)
+    for why, usd in (("bio", 9), ("cyber", 5), (None, 5)):
+        c = write.Cost()
+        c.add(NS(model="claude-opus-4-8", content=[NS(type="fallback", trigger=NS(category=why))],
+                 usage=NS(iterations=[NS(model="claude-opus-5-6", **use),
+                                      NS(model="claude-opus-4-8", **use)])))
+        assert c.usd == pytest.approx(usd)
 
 
 class FakeGitHub:
