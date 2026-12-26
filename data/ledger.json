@@ -218,6 +218,14 @@
    "status": "done",
    "file": "nexp-tc0-nu-nsubexp-nc1-nu",
    "told": true
+  },
+  {
+   "time": "2026-12-26T12:54:31+00:00",
+   "user": "page",
+   "key": "arxiv-2612.41261",
+   "issue": "page-60e55ec8a024",
+   "usd": 8.0729,
+   "status": "reserved"
   }
  ]
 }
