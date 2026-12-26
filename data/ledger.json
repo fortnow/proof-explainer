@@ -215,7 +215,8 @@
    "issue": "page-e8386388cc2f",
    "usd": 2.496,
    "status": "done",
-   "file": "nexp-tc0-nu-nsubexp-nc1-nu"
+   "file": "nexp-tc0-nu-nsubexp-nc1-nu",
+   "told": true
   }
  ]
 }
