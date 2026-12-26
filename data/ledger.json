@@ -236,7 +236,8 @@
    "issue": "page-11cc83a0ada6",
    "usd": 1.528,
    "status": "done",
-   "file": "sorting-with-lg-n-o-n-comparisons"
+   "file": "sorting-with-lg-n-o-n-comparisons",
+   "told": true
   }
  ]
 }

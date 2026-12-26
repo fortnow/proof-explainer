@@ -15,6 +15,7 @@ The explainers are public. Do not submit a confidential paper or one under anony
 ## Explained so far
 
 <!-- explainers -->
+- [Sorting with lg(n!) + o(n) comparisons](https://fortnow.github.io/proof-explainer/papers/sorting-with-lg-n-o-n-comparisons.html), Dmytro Taranovsky (from an uploaded PDF)
 - [NEXP ⊄ TC0\_nu, NSUBEXP ⊄ NC1\_nu](https://fortnow.github.io/proof-explainer/papers/nexp-tc0-nu-nsubexp-nc1-nu.html), Shiva Kintali (from an uploaded PDF)
 - [Improved Worst-Case Comparison Bounds for Deterministic Median Selection](https://fortnow.github.io/proof-explainer/papers/improved-worst-case-comparison-bounds-for-deterministic-median.html), Chaoyang Qin, Xiaoming Sun
 - [P ≠ NP](https://fortnow.github.io/proof-explainer/papers/p-np.html), Vinay Deolalikar (from an uploaded PDF)
