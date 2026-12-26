@@ -207,6 +207,14 @@
    "status": "done",
    "file": "an-improved-lower-bound-on-the-size-of-sorting-networks",
    "told": true
+  },
+  {
+   "time": "2026-12-26T09:52:13+00:00",
+   "user": "page",
+   "key": "upload-d6938d963b8d",
+   "issue": "page-e8386388cc2f",
+   "usd": 8.0621,
+   "status": "reserved"
   }
  ]
 }
