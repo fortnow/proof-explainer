@@ -224,8 +224,9 @@
    "user": "page",
    "key": "arxiv-2612.41261",
    "issue": "page-60e55ec8a024",
-   "usd": 8.0729,
-   "status": "reserved"
+   "usd": 2.1733,
+   "status": "done",
+   "file": "improved-worst-case-comparison-bounds-for-deterministic-median"
   }
  ]
 }
