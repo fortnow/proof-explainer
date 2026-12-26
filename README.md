@@ -16,6 +16,7 @@ The explainers are public. Do not submit a confidential paper or one under anony
 
 <!-- explainers -->
 - [NEXP ⊄ TC0\_nu, NSUBEXP ⊄ NC1\_nu](https://fortnow.github.io/proof-explainer/papers/nexp-tc0-nu-nsubexp-nc1-nu.html), Shiva Kintali (from an uploaded PDF)
+- [Improved Worst-Case Comparison Bounds for Deterministic Median Selection](https://fortnow.github.io/proof-explainer/papers/improved-worst-case-comparison-bounds-for-deterministic-median.html), Chaoyang Qin, Xiaoming Sun
 - [P ≠ NP](https://fortnow.github.io/proof-explainer/papers/p-np.html), Vinay Deolalikar (from an uploaded PDF)
 - [Inner Product Is Hard for Depth-Two Threshold Circuits](https://fortnow.github.io/proof-explainer/papers/inner-product-is-hard-for-depth-two-threshold-circuits.html), Claude (from an uploaded PDF)
 - [An improved lower bound on the size of sorting networks](https://fortnow.github.io/proof-explainer/papers/an-improved-lower-bound-on-the-size-of-sorting-networks.html), No authors are listed in the document (from an uploaded PDF)

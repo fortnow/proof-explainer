@@ -226,7 +226,8 @@
    "issue": "page-60e55ec8a024",
    "usd": 2.1733,
    "status": "done",
-   "file": "improved-worst-case-comparison-bounds-for-deterministic-median"
+   "file": "improved-worst-case-comparison-bounds-for-deterministic-median",
+   "told": true
   }
  ]
 }
