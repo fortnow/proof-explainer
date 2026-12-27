@@ -238,6 +238,14 @@
    "status": "done",
    "file": "sorting-with-lg-n-o-n-comparisons",
    "told": true
+  },
+  {
+   "time": "2026-12-27T15:48:38+00:00",
+   "user": "page",
+   "key": "arxiv-1512.03547",
+   "issue": "page-0458f973581c",
+   "usd": 10.4257,
+   "status": "reserved"
   }
  ]
 }
