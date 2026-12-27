@@ -246,7 +246,8 @@
    "issue": "page-0458f973581c",
    "usd": 3.5148,
    "status": "done",
-   "file": "graph-isomorphism-in-quasipolynomial-time"
+   "file": "graph-isomorphism-in-quasipolynomial-time",
+   "told": true
   }
  ]
 }
