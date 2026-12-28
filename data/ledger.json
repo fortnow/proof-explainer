@@ -288,6 +288,14 @@
    "status": "done",
    "file": "monotone-circuit-complexity-of-matching",
    "told": true
+  },
+  {
+   "time": "2026-12-28T17:17:46+00:00",
+   "user": "page",
+   "key": "upload-79feaacb9b4c",
+   "issue": "page-0a8ee5172a85",
+   "usd": 6.2683,
+   "status": "reserved"
   }
  ]
 }
