@@ -298,6 +298,14 @@
    "status": "done",
    "file": "lower-bounds-for-clique-vs-independent-set",
    "told": true
+  },
+  {
+   "time": "2026-12-28T20:19:06+00:00",
+   "user": "page",
+   "key": "upload-3cce6ec72eca",
+   "issue": "page-61cf31203a80",
+   "usd": 10.3073,
+   "status": "reserved"
   }
  ]
 }
