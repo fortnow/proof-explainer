@@ -16,6 +16,7 @@ The explainers are public. Do not submit a confidential paper or one under anony
 
 <!-- explainers -->
 - [Linear Temporal Logics on Finite Traces: Automata-Theoretic Reasoning and Synthesis](https://fortnow.github.io/proof-explainer/papers/linear-temporal-logics-on-finite-traces-automata-theoretic-reasoning.html), Giuseppe De Giacomo, Moshe Y. Vardi (from an uploaded PDF)
+- [A Parallel Repetition Theorem](https://fortnow.github.io/proof-explainer/papers/a-parallel-repetition-theorem.html), Ran Raz (from an uploaded PDF)
 - [Graph Isomorphism in Quasipolynomial Time](https://fortnow.github.io/proof-explainer/papers/graph-isomorphism-in-quasipolynomial-time.html), László Babai
 - [Sorting with lg(n!) + o(n) comparisons](https://fortnow.github.io/proof-explainer/papers/sorting-with-lg-n-o-n-comparisons.html), Dmytro Taranovsky (from an uploaded PDF)
 - [NEXP ⊄ TC0\_nu, NSUBEXP ⊄ NC1\_nu](https://fortnow.github.io/proof-explainer/papers/nexp-tc0-nu-nsubexp-nc1-nu.html), Shiva Kintali (from an uploaded PDF)

@@ -266,7 +266,8 @@
    "issue": "page-0dad7281f01a",
    "usd": 1.7867,
    "status": "done",
-   "file": "a-parallel-repetition-theorem"
+   "file": "a-parallel-repetition-theorem",
+   "told": true
   }
  ]
 }
