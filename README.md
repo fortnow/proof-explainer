@@ -19,6 +19,7 @@ The explainers are public. Do not submit a confidential paper or one under anony
 - [Lower Bounds in a Parallel Model Without Bit Operations](https://fortnow.github.io/proof-explainer/papers/lower-bounds-in-a-parallel-model-without-bit-operations.html), Ketan Mulmuley (from an uploaded PDF)
 - [Lower Bounds for Clique vs. Independent Set](https://fortnow.github.io/proof-explainer/papers/lower-bounds-for-clique-vs-independent-set.html), Mika Göös (from an uploaded PDF)
 - [Linear Temporal Logics on Finite Traces: Automata-Theoretic Reasoning and Synthesis](https://fortnow.github.io/proof-explainer/papers/linear-temporal-logics-on-finite-traces-automata-theoretic-reasoning.html), Giuseppe De Giacomo, Moshe Y. Vardi (from an uploaded PDF)
+- [Almost-Linear-Time Maximum-Cardinality Matching in General Graphs](https://fortnow.github.io/proof-explainer/papers/almost-linear-time-maximum-cardinality-matching-in-general-graphs.html), OpenAI (from an uploaded PDF)
 - [A Parallel Repetition Theorem](https://fortnow.github.io/proof-explainer/papers/a-parallel-repetition-theorem.html), Ran Raz (from an uploaded PDF)
 - [Graph Isomorphism in Quasipolynomial Time](https://fortnow.github.io/proof-explainer/papers/graph-isomorphism-in-quasipolynomial-time.html), László Babai
 - [Sorting with lg(n!) + o(n) comparisons](https://fortnow.github.io/proof-explainer/papers/sorting-with-lg-n-o-n-comparisons.html), Dmytro Taranovsky (from an uploaded PDF)

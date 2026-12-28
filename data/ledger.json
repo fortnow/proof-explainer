@@ -306,7 +306,8 @@
    "issue": "page-61cf31203a80",
    "usd": 2.8759,
    "status": "done",
-   "file": "almost-linear-time-maximum-cardinality-matching-in-general-graphs"
+   "file": "almost-linear-time-maximum-cardinality-matching-in-general-graphs",
+   "told": true
   }
  ]
 }
