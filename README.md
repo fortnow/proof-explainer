@@ -48,6 +48,6 @@ The explainers are public. Do not submit a confidential paper or one under anony
 
 ### Longer expositions
 
-The longer expositions of the Unique Games Theorem, L = RL = BPL and perfect completeness for 2-to-1 games are in [`expositions/`](expositions), with their LaTeX. They were prepared with Claude for Lance Fortnow before this service began. They do not replace the original manuscripts in [openai/math](https://github.com/openai/math).
+The longer expositions of the Unique Games Theorem, L = RL = BPL and perfect completeness for 2-to-1 games are in [ai-papers](https://github.com/fortnow/ai-papers#expositions), with their LaTeX. They were prepared with Claude for Lance Fortnow before this service began. They do not replace the original manuscripts in [openai/math](https://github.com/openai/math).
 
 [How it works](HOW-IT-WORKS.md) describes what happens to a submission, and how to set up and run the service.

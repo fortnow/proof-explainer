@@ -211,13 +211,12 @@ def test_an_upload_cannot_block_the_real_paper_by_its_title(world):
 
 
 def test_expositions_are_found_by_title(world, monkeypatch):
-    assert all((render.EXPOSITIONS / x["file"]).exists() for x in render.expositions())
     monkeypatch.setattr(paper, "fetch", lambda s: paper.Paper(s, b"%PDF-", 9,
                                                               ["theuniquegamestheorem", "openai"]))
     gh, claude = FakeGitHub(), FakeClaude()
     worker.process(gh, claude, world.ledger, issue())
     assert claude.calls == 0
-    assert "/expositions/unique-games-theorem-expository.pdf" in gh.replies[0][1]
+    assert "/ai-papers/blob/main/unique-games-theorem-expository.pdf" in gh.replies[0][1]
 
 
 @pytest.mark.parametrize("gh", [FakeGitHub(age=10), FakeGitHub(kind="Bot")])

@@ -43,8 +43,7 @@ def existing(key: str, top: list[str] = []) -> str:
             return text
     for item in render.expositions():
         if papers.has_title(top, item["paper"]):
-            return ("There is already an exposition of this paper: "
-                    f"{render.SITE_URL}/expositions/{item['file']}")
+            return f"There is already an exposition of this paper: {item['url']}"
     return ""
 
 

@@ -20,7 +20,7 @@ from .ledger import Ledger, now
 
 STORE = ROOT / "explainers"
 SITE = ROOT / "_site"
-EXPOSITIONS = ROOT / "expositions"
+EXPOSITIONS = ROOT / "expositions.toml"
 REPO = os.environ.get("GITHUB_REPOSITORY", "fortnow/proof-explainer")
 REPO_URL = f"https://github.com/{REPO}"
 SITE_URL = "https://{}.github.io/{}".format(*REPO.lower().split("/"))
@@ -99,7 +99,7 @@ def save(key: str, meta: dict, body: str) -> str:
 
 
 def expositions() -> list[dict]:
-    text = (EXPOSITIONS / "list.toml").read_text(encoding="utf-8")
+    text = EXPOSITIONS.read_text(encoding="utf-8")
     return tomllib.loads(text)["exposition"]
 
 
@@ -192,9 +192,8 @@ def build():
     shutil.rmtree(SITE, ignore_errors=True)
     (SITE / "papers").mkdir(parents=True)
     shutil.copy(Path(__file__).parent / "style.css", SITE)
-    shutil.copytree(EXPOSITIONS, SITE / "expositions", ignore=shutil.ignore_patterns("*.toml", "*.md"))
     longer = "\n".join(
-        f'<li><a href="expositions/{x["file"]}">{html.escape(x["paper"])}</a>'
+        f'<li><a href="{html.escape(x["url"])}">{html.escape(x["paper"])}</a>'
         f'<span class="authors">{html.escape(x["source"])}. PDF</span></li>'
         for x in expositions())
     items = []
