@@ -256,7 +256,8 @@
    "issue": "page-d3c5215df76e",
    "usd": 2.1627,
    "status": "done",
-   "file": "linear-temporal-logics-on-finite-traces-automata-theoretic-reasoning"
+   "file": "linear-temporal-logics-on-finite-traces-automata-theoretic-reasoning",
+   "told": true
   }
  ]
 }
