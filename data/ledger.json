@@ -294,8 +294,9 @@
    "user": "page",
    "key": "upload-79feaacb9b4c",
    "issue": "page-0a8ee5172a85",
-   "usd": 6.2683,
-   "status": "reserved"
+   "usd": 0.7701,
+   "status": "done",
+   "file": "lower-bounds-for-clique-vs-independent-set"
   }
  ]
 }
