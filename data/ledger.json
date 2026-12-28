@@ -274,8 +274,9 @@
    "user": "page",
    "key": "upload-9bc44c85f843",
    "issue": "page-3436476e4d66",
-   "usd": 8.4249,
-   "status": "reserved"
+   "usd": 2.0923,
+   "status": "done",
+   "file": "lower-bounds-in-a-parallel-model-without-bit-operations"
   }
  ]
 }
