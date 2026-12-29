@@ -316,7 +316,8 @@
    "issue": "page-1ef351f509c8",
    "usd": 0.8631,
    "status": "done",
-   "file": "natural-proofs"
+   "file": "natural-proofs",
+   "told": true
   }
  ]
 }
