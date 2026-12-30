@@ -348,6 +348,14 @@
    "status": "done",
    "file": "an-exact-solution-to-the-three-dimensional-ising-model-the-arithmetic",
    "told": true
+  },
+  {
+   "time": "2026-12-30T18:59:30+00:00",
+   "user": "page",
+   "key": "upload-e896315adfa3",
+   "issue": "page-784a2ae248a0",
+   "usd": 6.6664,
+   "status": "reserved"
   }
  ]
 }
