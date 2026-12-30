@@ -15,6 +15,7 @@ The explainers are public. Do not submit a confidential paper or one under anony
 ## Explained so far
 
 <!-- explainers -->
+- [Strongly polynomial linear programming](https://fortnow.github.io/proof-explainer/papers/strongly-polynomial-linear-programming.html), OpenAI (from an uploaded PDF)
 - [Generalized Star Height at Most Three](https://fortnow.github.io/proof-explainer/papers/generalized-star-height-at-most-three.html), OpenAI (from an uploaded PDF)
 - [Natural Proofs](https://fortnow.github.io/proof-explainer/papers/natural-proofs.html), Alexander A. Razborov, Steven Rudich (from an uploaded PDF)
 - [Monotone Circuit Complexity of Matching](https://fortnow.github.io/proof-explainer/papers/monotone-circuit-complexity-of-matching.html), Bruno Cavalar, Mika Göös, Artur Riazanov, Anastasia Sofronova, Dmitry Sokolov

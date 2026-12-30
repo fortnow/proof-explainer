@@ -336,7 +336,8 @@
    "issue": "page-3f0e85e9d718",
    "usd": 2.1867,
    "status": "done",
-   "file": "strongly-polynomial-linear-programming"
+   "file": "strongly-polynomial-linear-programming",
+   "told": true
   }
  ]
 }
