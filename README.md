@@ -15,6 +15,7 @@ The explainers are public. Do not submit a confidential paper or one under anony
 ## Explained so far
 
 <!-- explainers -->
+- [Generalized Star Height at Most Three](https://fortnow.github.io/proof-explainer/papers/generalized-star-height-at-most-three.html), OpenAI (from an uploaded PDF)
 - [Natural Proofs](https://fortnow.github.io/proof-explainer/papers/natural-proofs.html), Alexander A. Razborov, Steven Rudich (from an uploaded PDF)
 - [Monotone Circuit Complexity of Matching](https://fortnow.github.io/proof-explainer/papers/monotone-circuit-complexity-of-matching.html), Bruno Cavalar, Mika Göös, Artur Riazanov, Anastasia Sofronova, Dmitry Sokolov
 - [Lower Bounds in a Parallel Model Without Bit Operations](https://fortnow.github.io/proof-explainer/papers/lower-bounds-in-a-parallel-model-without-bit-operations.html), Ketan Mulmuley (from an uploaded PDF)

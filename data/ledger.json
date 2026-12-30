@@ -326,7 +326,8 @@
    "issue": "page-518c7d02d110",
    "usd": 1.6274,
    "status": "done",
-   "file": "generalized-star-height-at-most-three"
+   "file": "generalized-star-height-at-most-three",
+   "told": true
   }
  ]
 }
