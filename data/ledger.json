@@ -346,7 +346,8 @@
    "issue": "page-a5bc412795e9",
    "usd": 2.7126,
    "status": "done",
-   "file": "an-exact-solution-to-the-three-dimensional-ising-model-the-arithmetic"
+   "file": "an-exact-solution-to-the-three-dimensional-ising-model-the-arithmetic",
+   "told": true
   }
  ]
 }
