@@ -328,6 +328,14 @@
    "status": "done",
    "file": "generalized-star-height-at-most-three",
    "told": true
+  },
+  {
+   "time": "2026-12-30T00:49:51+00:00",
+   "user": "page",
+   "key": "upload-96ac1c553653",
+   "issue": "page-3f0e85e9d718",
+   "usd": 8.6895,
+   "status": "reserved"
   }
  ]
 }
