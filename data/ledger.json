@@ -344,8 +344,9 @@
    "user": "page",
    "key": "arxiv-2612.31314",
    "issue": "page-a5bc412795e9",
-   "usd": 10.6727,
-   "status": "reserved"
+   "usd": 2.7126,
+   "status": "done",
+   "file": "an-exact-solution-to-the-three-dimensional-ising-model-the-arithmetic"
   }
  ]
 }
