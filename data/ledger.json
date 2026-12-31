@@ -364,8 +364,9 @@
    "user": "page",
    "key": "arxiv-2404.10839",
    "issue": "page-4cb18ec59212",
-   "usd": 8.944,
-   "status": "reserved"
+   "usd": 1.9206,
+   "status": "done",
+   "file": "constant-depth-arithmetic-circuits-for-linear-algebra-problems"
   }
  ]
 }
