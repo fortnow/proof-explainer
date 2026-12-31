@@ -358,6 +358,14 @@
    "status": "done",
    "file": "combinatorics-of-monotone-computations",
    "told": true
+  },
+  {
+   "time": "2026-12-31T00:15:41+00:00",
+   "user": "page",
+   "key": "arxiv-2404.10839",
+   "issue": "page-4cb18ec59212",
+   "usd": 8.944,
+   "status": "reserved"
   }
  ]
 }
