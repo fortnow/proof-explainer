@@ -366,7 +366,8 @@
    "issue": "page-4cb18ec59212",
    "usd": 1.9206,
    "status": "done",
-   "file": "constant-depth-arithmetic-circuits-for-linear-algebra-problems"
+   "file": "constant-depth-arithmetic-circuits-for-linear-algebra-problems",
+   "told": true
   }
  ]
 }

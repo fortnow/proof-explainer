@@ -15,6 +15,7 @@ The explainers are public. Do not submit a confidential paper or one under anony
 ## Explained so far
 
 <!-- explainers -->
+- [Constant-Depth Arithmetic Circuits for Linear Algebra Problems](https://fortnow.github.io/proof-explainer/papers/constant-depth-arithmetic-circuits-for-linear-algebra-problems.html), Robert Andrews, Avi Wigderson
 - [Strongly polynomial linear programming](https://fortnow.github.io/proof-explainer/papers/strongly-polynomial-linear-programming.html), OpenAI (from an uploaded PDF)
 - [Generalized Star Height at Most Three](https://fortnow.github.io/proof-explainer/papers/generalized-star-height-at-most-three.html), OpenAI (from an uploaded PDF)
 - [Combinatorics of Monotone Computations](https://fortnow.github.io/proof-explainer/papers/combinatorics-of-monotone-computations.html), Stasys Jukna (from an uploaded PDF)
