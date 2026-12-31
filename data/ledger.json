@@ -406,7 +406,8 @@
    "issue": "page-bff66f8fb6e5",
    "usd": 2.9674,
    "status": "done",
-   "file": "majority-needs-superquadratic-formulas"
+   "file": "majority-needs-superquadratic-formulas",
+   "told": true
   }
  ]
 }
