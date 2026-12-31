@@ -16,6 +16,7 @@ The explainers are public. Do not submit a confidential paper or one under anony
 
 <!-- explainers -->
 - [Weighted Disjoint Triples: Tight Tensor-Rank Exponents and Applications to Multilinear Coefficient Summation](https://fortnow.github.io/proof-explainer/papers/weighted-disjoint-triples-tight-tensor-rank-exponents-and-applications.html), G. V. Sumukha Bharadwaj (from an uploaded PDF)
+- [Superconcentrators of Density 25.3](https://fortnow.github.io/proof-explainer/papers/superconcentrators-of-density-25-3.html), Vladimir Kolmogorov, Michal Rolínek
 - [Factoring Polynomials with Rational Coefficients](https://fortnow.github.io/proof-explainer/papers/factoring-polynomials-with-rational-coefficients.html), A. K. Lenstra, H. W. Lenstra, Jr., L. Lovász (from an uploaded PDF)
 - [Constant-Depth Arithmetic Circuits for Linear Algebra Problems](https://fortnow.github.io/proof-explainer/papers/constant-depth-arithmetic-circuits-for-linear-algebra-problems.html), Robert Andrews, Avi Wigderson
 - [Strongly polynomial linear programming](https://fortnow.github.io/proof-explainer/papers/strongly-polynomial-linear-programming.html), OpenAI (from an uploaded PDF)
