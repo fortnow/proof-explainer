@@ -376,7 +376,8 @@
    "issue": "page-3d75c48ec42b",
    "usd": 1.6138,
    "status": "done",
-   "file": "weighted-disjoint-triples-tight-tensor-rank-exponents-and-applications"
+   "file": "weighted-disjoint-triples-tight-tensor-rank-exponents-and-applications",
+   "told": true
   }
  ]
 }
