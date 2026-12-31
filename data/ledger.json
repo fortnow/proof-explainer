@@ -388,6 +388,14 @@
    "status": "done",
    "file": "factoring-polynomials-with-rational-coefficients",
    "told": true
+  },
+  {
+   "time": "2026-12-31T13:02:00+00:00",
+   "user": "page",
+   "key": "arxiv-1405.7828",
+   "issue": "page-ee8f79d3c71e",
+   "usd": 7.0927,
+   "status": "reserved"
   }
  ]
 }
