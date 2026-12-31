@@ -416,7 +416,8 @@
    "issue": "page-488a82c9f2a8",
    "usd": 0.5377,
    "status": "done",
-   "file": "a-sofic-shift-with-no-equal-entropy-cover"
+   "file": "a-sofic-shift-with-no-equal-entropy-cover",
+   "told": true
   }
  ]
 }
