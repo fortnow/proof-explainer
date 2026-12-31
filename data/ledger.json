@@ -386,7 +386,8 @@
    "issue": "page-7ab42c8fdb4f",
    "usd": 0.9311,
    "status": "done",
-   "file": "factoring-polynomials-with-rational-coefficients"
+   "file": "factoring-polynomials-with-rational-coefficients",
+   "told": true
   }
  ]
 }
