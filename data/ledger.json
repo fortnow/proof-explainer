@@ -436,7 +436,8 @@
    "issue": "page-7e0153846cba",
    "usd": 1.0004,
    "status": "done",
-   "file": "solving-emersonlei-games"
+   "file": "solving-emersonlei-games",
+   "told": true
   }
  ]
 }
