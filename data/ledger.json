@@ -418,6 +418,14 @@
    "status": "done",
    "file": "a-sofic-shift-with-no-equal-entropy-cover",
    "told": true
+  },
+  {
+   "time": "2027-01-01T11:25:00+00:00",
+   "user": "page",
+   "key": "arxiv-2402.00378",
+   "issue": "page-8f501e260164",
+   "usd": 7.0876,
+   "status": "reserved"
   }
  ]
 }
