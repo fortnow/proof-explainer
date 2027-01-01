@@ -17,6 +17,7 @@ The explainers are public. Do not submit a confidential paper or one under anony
 <!-- explainers -->
 - [Solving Emerson–Lei Games](https://fortnow.github.io/proof-explainer/papers/solving-emersonlei-games.html), Antonio Di Stasio, Daniel Hausmann, Moshe Y. Vardi (from an uploaded PDF)
 - [On the Minimum Depth of Circuits with Linear Number of Wires Encoding Good Codes](https://fortnow.github.io/proof-explainer/papers/on-the-minimum-depth-of-circuits-with-linear-number-of-wires-encoding.html), Andrew Drucker, Yuan Li
+- [A polynomial-time algorithm for treewidth of planar graphs](https://fortnow.github.io/proof-explainer/papers/a-polynomial-time-algorithm-for-treewidth-of-planar-graphs.html), Tom C. van der Zanden (from an uploaded PDF)
 - [Weighted Disjoint Triples: Tight Tensor-Rank Exponents and Applications to Multilinear Coefficient Summation](https://fortnow.github.io/proof-explainer/papers/weighted-disjoint-triples-tight-tensor-rank-exponents-and-applications.html), G. V. Sumukha Bharadwaj (from an uploaded PDF)
 - [Superconcentrators of Density 25.3](https://fortnow.github.io/proof-explainer/papers/superconcentrators-of-density-25-3.html), Vladimir Kolmogorov, Michal Rolínek
 - [Majority Needs Superquadratic Formulas](https://fortnow.github.io/proof-explainer/papers/majority-needs-superquadratic-formulas.html), Claude (from an uploaded PDF)

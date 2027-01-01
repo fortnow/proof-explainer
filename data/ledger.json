@@ -446,7 +446,8 @@
    "issue": "page-51e0b76056a9",
    "usd": 4.6972,
    "status": "done",
-   "file": "a-polynomial-time-algorithm-for-treewidth-of-planar-graphs"
+   "file": "a-polynomial-time-algorithm-for-treewidth-of-planar-graphs",
+   "told": true
   }
  ]
 }
