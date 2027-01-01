@@ -426,7 +426,8 @@
    "issue": "page-8f501e260164",
    "usd": 1.604,
    "status": "done",
-   "file": "on-the-minimum-depth-of-circuits-with-linear-number-of-wires-encoding"
+   "file": "on-the-minimum-depth-of-circuits-with-linear-number-of-wires-encoding",
+   "told": true
   }
  ]
 }
