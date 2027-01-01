@@ -424,8 +424,9 @@
    "user": "page",
    "key": "arxiv-2402.00378",
    "issue": "page-8f501e260164",
-   "usd": 7.0876,
-   "status": "reserved"
+   "usd": 1.604,
+   "status": "done",
+   "file": "on-the-minimum-depth-of-circuits-with-linear-number-of-wires-encoding"
   }
  ]
 }
